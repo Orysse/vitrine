@@ -4,7 +4,7 @@
   style:
     fr: "Sour en co-pitch, Philly Sour puis Kveik Voss"
     en: "Co-pitched sour, Philly Sour then Kveik Voss"
-  brewed: "2026-12-09"
+  brewed: "2026-12-10"
   recipe: "Juls, Rolling Beers"
   figures:
     - { value: "20 L", label: { fr: Volume, en: Volume } }

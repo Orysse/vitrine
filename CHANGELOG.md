@@ -2,6 +2,10 @@
 
 One entry per tag. Each tag publishes `ghcr.io/orysse/vitrine:X.Y.Z`.
 
+## 2.2.1 (2026-12-08)
+
+- Brew: brew day moves to 10 December 2026.
+
 ## 2.2.0 (2026-12-08)
 
 Broadside: the page reads like a printed bill.
