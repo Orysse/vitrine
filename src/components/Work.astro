@@ -33,7 +33,8 @@ const [before, after] = work.figure ? impact.split(work.figure) : [impact, ""];
     <span class="work-side">
       <span class="work-info">
         <span>{work.tag[lang]}</span>
-        <span>{work.start ? `${work.status[lang]} · ${dates}` : work.status[lang]}</span>
+        <span>{work.status[lang]}</span>
+        {work.start && <span>{dates}</span>}
       </span>
       <span class="work-view" aria-hidden="true">
         <span class="work-view-open">{t(lang, "work.open")}</span>
@@ -49,7 +50,7 @@ const [before, after] = work.figure ? impact.split(work.figure) : [impact, ""];
           work.figure ? (
             <>
               {before}
-              <em class="figure">{work.figure}</em>
+              <span class="figure">{work.figure}</span>
               {after}
             </>
           ) : (

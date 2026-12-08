@@ -1,6 +1,7 @@
 ---
 import { getEntry } from "astro:content";
-import type { Lang } from "../i18n";
+import { pages, t, type Lang } from "../i18n";
+import { profile } from "../profile";
 
 interface Props {
   lang: Lang;
@@ -19,6 +20,19 @@ const beer = (await getEntry("interests", "beer"))?.data;
         <p>{beer.text[lang]}</p>
         {beer.now && <p class="beer-now">{beer.now[lang]}</p>}
       </div>
+      <ul class="beer-links">
+        <li>
+          <a href={profile.links.untappd}>
+            <span class="beer-link-title">{t(lang, "beer.untappd")}</span>
+            <span class="beer-link-meta">untappd.com/user/Orysse</span>
+          </a>
+        </li>
+        <li>
+          <a href={pages.brew[lang]}>
+            <span class="beer-link-title">{t(lang, "beer.toBrew")}</span>
+          </a>
+        </li>
+      </ul>
     </section>
   )
 }

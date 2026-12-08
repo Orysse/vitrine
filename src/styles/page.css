@@ -1,3 +1,9 @@
+/* Hallmark · shape: Index-First (the works list) · genre: editorial · theme: broadside (by request) · job: hire · hero: Poster, set in type · nav: edge-aligned bar under a five-point rule · footer: links over a heavy rule · imagery: the user's photos and logos in the fiches · signature: the works list, names set huge, each opening on its fiche · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: V, the motion; softened the layered scroll to a short drift and a light fade */
+
+/* Broadside: a printed bill. Newsprint paper with a little grain, heavy rules and double-ruled
+   frames, a condensed poster face for the big type, a slab for headings, one vermilion. */
+
 *,
 *::before,
 *::after {
@@ -7,25 +13,34 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
-  background: var(--paper);
+  overflow-x: clip;
+  /* Paper grain: a tiny noise tile over the paper colour (data: is allowed by the CSP). */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.05 0 0 0 0.55 -0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    var(--paper);
   color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  line-height: 1.55;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.5;
   overflow-wrap: break-word;
 }
 
 a {
   color: inherit;
   text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  color: var(--signal);
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--signal);
   outline-offset: 3px;
 }
 
@@ -35,74 +50,113 @@ a {
   padding-inline: var(--gutter);
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.num {
+  font-family: var(--font-poster);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
 .skip {
   position: absolute;
   left: var(--gutter);
   top: 0;
+  z-index: 10;
   padding: 0.5rem 0.75rem;
   background: var(--ink);
   color: var(--paper);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   transform: translateY(-120%);
 }
 .skip:focus {
   transform: none;
 }
 
-/* Top bar: the language on the left, the CV as an outlined pill on the right, like the rows below. */
+/* Top bar: a heavy rule over it, a hairline under it. Language, sections, the CV. */
 .bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding-block: 1.1rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.9rem;
+  border-top: var(--rule-bar) solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.bar a {
+  text-decoration: none;
+}
+.bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+.bar nav a:hover {
+  text-decoration: underline;
 }
 .bar .cv {
-  padding: 0.4rem 1rem;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  text-decoration: none;
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-.bar .cv:hover,
-.bar .cv:focus-visible {
+  padding: 0.45rem 1.1rem;
   background: var(--ink);
   color: var(--paper);
+  transition: background-color 0.2s;
+}
+.bar .cv:hover {
+  background: var(--signal);
+  color: var(--paper);
+}
+.bar .cv:active {
+  translate: 0 1px;
+}
+@media (max-width: 40rem) {
+  .bar nav {
+    order: 3;
+    width: 100%;
+  }
 }
 
-/* Hero: the page's first impact moment. Oversized, tight, with the second line pushed in. */
+/* Hero: a poster set in type. The name fills the measure, the three words follow in vermilion.
+   Both are sized from the width of the column (container query units), per language. */
 .hero {
-  padding-block: clamp(2.5rem, 8vw, 6rem) clamp(2rem, 5vw, 3.5rem);
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 5vw, 3.5rem);
 }
 .hero h1 {
-  margin: 0 0 clamp(2rem, 5vw, 3.5rem);
-  font-weight: 800;
-  line-height: 0.84;
-  letter-spacing: -0.05em;
-}
-.hero-name {
-  display: block;
-  margin-bottom: clamp(1.25rem, 3vw, 2rem);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 500;
+  container-type: inline-size;
+  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+  font-family: var(--font-poster);
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-.hero-line {
+.hero-name,
+.hero-lines {
   display: block;
-  font-size: clamp(3.25rem, 16.5vw, 12rem);
+  white-space: nowrap;
 }
-.hero-line:nth-of-type(2) {
-  padding-left: 0.55em;
+.hero-name {
+  --w: 4.22;
+  font-size: calc(100cqi / var(--w));
+}
+.hero-lines {
+  --w: 8.62;
+  margin-top: -0.04em;
+  color: var(--signal);
+  font-size: calc(100cqi / var(--w));
+}
+:lang(en) .hero-lines {
+  --w: 8.9;
 }
 
 .hero-meta {
@@ -110,8 +164,10 @@ a {
   grid-template-columns: minmax(0, var(--measure)) auto;
   gap: 1.25rem 3rem;
   align-items: end;
-  border-top: 3px solid var(--ink);
+  border-top: var(--rule-bar) solid var(--ink);
   padding-top: 1rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
 }
 .hero-meta p {
   margin: 0;
@@ -121,47 +177,102 @@ a {
   gap: 1.25rem;
   min-width: 0;
 }
-.hero-looking {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  line-height: 1.5;
+.hero-status {
   max-width: 24rem;
+  padding: 0.6rem 0.9rem;
+  border: var(--rule-frame) solid var(--ink);
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px var(--ink);
+  font-weight: 600;
 }
-
 @media (max-width: 48rem) {
   .hero-meta {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* Section labels */
-.section-label {
-  margin: 0 0 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+/* Section heads: the slab, in capitals, over a heavy rule. */
+.sec-title {
+  margin: 0;
+  text-wrap: balance;
+  font-family: var(--font-head);
+  font-size: clamp(1.75rem, 2.5vw + 1rem, 3.25rem);
+  font-weight: 400;
+  line-height: 1.05;
   text-transform: uppercase;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.works > .sec-title,
+.education > .sec-title {
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+.works,
+.education,
+.brew {
+  padding-top: clamp(3rem, 7vw, 6rem);
+}
+.works::before,
+.education::before,
+.brew::before {
+  content: "";
+  display: block;
+  height: var(--rule-bar);
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  background: var(--ink);
+}
+.lead {
+  max-width: var(--measure);
+  margin: 0.75rem 0 0;
+  font-size: 1.25rem;
+  color: var(--ink-2);
+}
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+.sec-count {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.sec-count .num {
+  display: block;
+  color: var(--signal);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 0.85;
 }
 
 /* Works: a list of closed rows, one open at a time. */
 .works {
-  /* The rows span the whole page, like the names and the pills they hold. */
   max-width: none;
-  padding-block: clamp(2rem, 5vw, 4rem);
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+.works::before {
+  max-width: calc(var(--max) - 2 * var(--gutter));
+  margin-inline: auto;
+}
+.works > .sec-title {
+  max-width: calc(var(--max) - 2 * var(--gutter));
+  margin-inline: auto;
 }
 .work {
-  border-top: 3px solid var(--ink);
+  border-top: var(--rule-frame) solid var(--ink);
 }
 .work:last-of-type {
-  border-bottom: 3px solid var(--ink);
+  border-bottom: var(--rule-frame) solid var(--ink);
 }
 .work summary {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) clamp(13rem, 20vw, 26rem);
   gap: 0.75rem clamp(1rem, 3vw, 2.5rem);
   align-items: center;
-  padding-block: clamp(1.25rem, 3vw, 2.5rem);
+  padding-block: clamp(1rem, 2.5vw, 2rem);
   cursor: pointer;
   list-style: none;
 }
@@ -172,10 +283,9 @@ a {
   align-self: start;
   min-width: 2ch;
   color: var(--signal);
+  font-family: var(--font-head);
   font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-  font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.03em;
 }
 
 /* The name is set huge. The row is exactly as wide as the text, so at rest there is one copy.
@@ -185,10 +295,10 @@ a {
   width: fit-content;
   max-width: 100%;
   overflow: hidden;
-  font-size: clamp(1.75rem, 5.2vw, 6.5rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-family: var(--font-poster);
+  font-size: clamp(2.5rem, 8vw, 9rem);
+  font-weight: 400;
+  line-height: 0.9;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -203,9 +313,8 @@ a {
   top: 0;
   left: 100%;
 }
-/* The script lets it run while the row is hovered and stops it at the end of the lap. */
 .work-track {
-  animation: ticker 2.6s linear infinite paused;
+  animation: ticker 6s linear infinite paused;
 }
 .work-track.run {
   animation-play-state: running;
@@ -216,12 +325,12 @@ a {
   }
 }
 
-/* The right side: a few lines, swapped for "View" on hover. The pill comes in from the side. */
+/* The right side: a few lines, swapped for "View" on hover. The framed label comes in from the side. */
 .work-side {
   display: grid;
   overflow: hidden;
-  font-size: clamp(0.95rem, 1.15vw, 1.15rem);
-  line-height: 1.45;
+  font-size: clamp(1rem, 1.15vw, 1.2rem);
+  line-height: 1.4;
   text-align: right;
 }
 .work-info,
@@ -238,12 +347,13 @@ a {
 .work-view {
   display: grid;
   place-items: center;
-  box-sizing: border-box;
   min-height: clamp(3.25rem, 6vw, 5.5rem);
-  border: 3px solid currentColor;
-  border-radius: 999px;
-  font-size: clamp(1.25rem, 2.6vw, 2.75rem);
-  letter-spacing: 0.04em;
+  border: var(--rule-frame) solid currentColor;
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px var(--ink);
+  font-family: var(--font-poster);
+  font-size: clamp(1.5rem, 3vw, 3rem);
   text-transform: uppercase;
   transform: translateX(110%);
 }
@@ -260,6 +370,9 @@ a {
 .work[open] .work-info {
   transform: translateX(-110%);
 }
+.work[open] .work-org {
+  color: var(--signal);
+}
 @media (hover: hover) and (min-width: 48.01rem) {
   .work summary:hover .work-view {
     transform: none;
@@ -269,8 +382,7 @@ a {
   }
 }
 
-/* Phones, and anything without hover: no ticker, no swap, no blob. The row is a number, the name
-   (it wraps), a small pill that says what a tap does, and the short text under the name. */
+/* Phones, and anything without hover: no ticker, no swap, no blob. */
 @media (max-width: 48rem), (hover: none) {
   .work summary {
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -287,8 +399,8 @@ a {
   .work-org {
     grid-area: org;
     overflow: visible;
-    font-size: clamp(1.5rem, 7vw, 2.25rem);
-    line-height: 1.05;
+    font-size: clamp(2.25rem, 11vw, 3.5rem);
+    line-height: 0.95;
     white-space: normal;
   }
   .work-track {
@@ -305,33 +417,37 @@ a {
   .work-info {
     grid-area: info;
     justify-items: start;
-    font-size: 0.9rem;
+    font-size: 1rem;
     text-align: left;
-    opacity: 0.75;
+    color: var(--ink-2);
   }
   .work-view {
     grid-area: view;
     min-height: 0;
-    padding: 0.3rem 0.8rem;
+    padding: 0.35rem 0.8rem;
+    box-shadow: none;
     border-width: 2px;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: none;
     transform: none;
   }
   .work[open] .work-info {
     transform: none;
   }
-  .reveal {
+  html.js .reveal {
     display: none;
   }
 }
 
-/* One shared blob, fixed to the viewport and behind the text. The script drags it after the
-   mouse (--x, --y), on a leash anchored left of the middle, and redraws its outline every frame
-   (--blob, a clip-path). The picture inside is never distorted, only pulled towards the mouse
-   (--ix, --iy). A new picture is wiped in along a moving squiggle, from below or above by
-   row order (the script draws the clip-path). */
+/* One shared blob, fixed to the viewport and behind the text (see hash-open.ts). */
+/* Without the script the blob never shows; the hidden state lives under .js. */
 .reveal {
+  display: none;
+}
+.js .reveal {
+  display: block;
   position: fixed;
   left: var(--x, 50%);
   top: var(--y, 50%);
@@ -348,10 +464,12 @@ a {
   overflow: hidden;
   background: var(--ink);
   clip-path: var(--blob, none);
-  opacity: 0;
   transition: opacity 0.25s;
 }
-.reveal.show .reveal-pane {
+.js .reveal-pane {
+  opacity: 0;
+}
+.js .reveal.show .reveal-pane {
   opacity: 1;
 }
 .reveal img {
@@ -361,10 +479,12 @@ a {
   height: 124%;
   object-fit: cover;
   translate: var(--ix, 0) var(--iy, 0);
+}
+.js .reveal img {
   opacity: 0;
 }
-.reveal img.leaving,
-.reveal img.on {
+.js .reveal img.leaving,
+.js .reveal img.on {
   opacity: 1;
 }
 
@@ -385,13 +505,16 @@ a {
 }
 .work-impact {
   margin: 0 0 1.5rem;
-  font-size: clamp(2.25rem, 7.5vw, 6rem);
-  font-weight: 800;
+  font-family: var(--font-poster);
+  font-size: clamp(2.75rem, 7vw, 6.5rem);
+  font-weight: 400;
   line-height: 0.92;
-  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 .figure {
-  font-size: 1.5em;
+  font-size: 1.4em;
   font-style: normal;
   color: var(--signal);
 }
@@ -417,41 +540,39 @@ a {
   object-position: left;
 }
 
+/* Materials: a ruled list, key on the left in the muted ink. */
 .materials {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.45;
+  border-top: 2px solid var(--ink);
 }
 .materials div {
   display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
+  grid-template-columns: 8rem minmax(0, 1fr);
   gap: 0.75rem;
-  padding-block: 0.4rem;
+  padding-block: 0.45rem;
   border-bottom: 1px solid var(--hair);
 }
 .materials dt {
   color: var(--ink-soft);
 }
-.materials dt::after {
-  content: " —";
-}
 .materials dd {
   margin: 0;
+  font-weight: 600;
 }
 .links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.25rem;
   margin: 1.25rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 1rem;
 }
 .links-label {
   color: var(--ink-soft);
 }
 
-/* Photos keep their own ratio: a row at one height, wrapping, full width on phones. */
+/* Photos keep their own ratio, in a double-ruled frame. */
 .work-images {
   display: flex;
   flex-wrap: wrap;
@@ -463,6 +584,9 @@ a {
   width: auto;
   max-width: 100%;
   height: 24rem;
+  padding: 8px;
+  border: var(--rule-frame) solid var(--ink);
+  background: var(--paper);
 }
 @media (max-width: 40rem) {
   .work-images img {
@@ -470,16 +594,15 @@ a {
     height: auto;
   }
 }
-/* Homelab: the path from one file to a cluster. A row of boxes on wide screens, a column on phones. */
+
+/* Homelab: the path from one file to a cluster. A row of frames on wide screens, a column on phones. */
 .flow {
   margin: 0;
 }
 .flow figcaption {
   margin-bottom: 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--font-head);
+  font-size: 1.25rem;
 }
 .flow > ol {
   display: grid;
@@ -495,11 +618,13 @@ a {
   align-content: start;
   gap: 0.6rem;
   padding: 1rem;
-  border: 2px solid var(--ink);
-  font-size: 0.95rem;
+  border: var(--rule-frame) solid var(--ink);
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px var(--ink);
+  font-size: 1rem;
   line-height: 1.45;
 }
-/* connector: a short bar and a head, drawn in CSS */
 .flow > ol > li:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -511,14 +636,13 @@ a {
   clip-path: polygon(30% 0, 70% 0, 70% 55%, 100% 55%, 50% 100%, 0 55%, 30% 55%);
 }
 .flow-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-soft);
+  font-size: 0.95rem;
+  color: var(--signal);
+  font-weight: 600;
 }
 .flow-title {
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 500;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 .flow p {
   margin: 0;
@@ -528,8 +652,8 @@ a {
   padding: 0.4rem 0.6rem;
   background: var(--ink);
   color: var(--paper);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-code);
+  font-size: 0.85rem;
   overflow-wrap: anywhere;
 }
 .flow-note {
@@ -537,7 +661,6 @@ a {
 }
 .flow ul {
   display: grid;
-  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -549,7 +672,6 @@ a {
 @media (min-width: 56rem) {
   .flow > ol {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2.25rem;
   }
   .flow > ol > li:not(:last-child)::after {
     left: 100%;
@@ -560,36 +682,37 @@ a {
   }
 }
 
-/* Education: quiet. */
+/* Education: a ruled list, the school in the slab. */
 .education {
-  padding-block: clamp(1.5rem, 4vw, 3rem);
+  padding-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 .education ul {
-  display: grid;
-  gap: 0.9rem;
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 2px solid var(--ink);
 }
 .education li {
   display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr) 11rem;
+  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr) 12rem;
   gap: 0.15rem 1.5rem;
-  max-width: 60rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--hair);
 }
 .edu-org {
-  font-weight: 800;
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  line-height: 1.3;
 }
 .edu-dates {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-weight: 600;
   text-align: right;
 }
 .edu-point {
   grid-column: 2;
   color: var(--ink-soft);
 }
-@media (max-width: 40rem) {
+@media (max-width: 48rem) {
   .education li {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -601,10 +724,10 @@ a {
   }
 }
 
-/* Marquee: logos only, ink on paper. Two identical tracks slide left by their own width. */
+/* Marquee: logos only, ink on paper, between two heavy rules. */
 .marquee {
-  margin-block: clamp(1.5rem, 4vw, 3rem);
-  border-block: 3px solid var(--ink);
+  margin-block: clamp(2rem, 5vw, 4rem);
+  border-block: var(--rule-bar) solid var(--ink);
   overflow: clip;
 }
 .marquee:focus-within {
@@ -623,7 +746,7 @@ a {
   margin: 0;
   padding: 0;
   list-style: none;
-  animation: marquee-slide 8s linear infinite;
+  animation: marquee-slide 45s linear infinite;
 }
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track {
@@ -634,13 +757,16 @@ a {
   padding: 1.25rem clamp(1rem, 2.2vw, 1.75rem);
   color: var(--ink);
 }
+.marquee-track a:hover {
+  color: var(--signal);
+}
 .marquee-track svg,
 .marquee-track img {
   display: block;
   width: 2rem;
   height: 2rem;
   fill: currentColor;
-  /* flatten the one raster logo to ink */
+  /* flatten the raster logos to ink */
   filter: brightness(0);
 }
 .marquee-track svg {
@@ -651,12 +777,244 @@ a {
     transform: translateX(-100%);
   }
 }
+
+/* Beer: the word set huge, then Untappd and the brew. */
+.beer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem clamp(2rem, 6vw, 5rem);
+  align-items: end;
+  padding-block: clamp(2rem, 6vw, 5rem) 0;
+}
+.beer-title {
+  margin: 0;
+  font-family: var(--font-poster);
+  font-size: clamp(6rem, 22vw, 18rem);
+  font-weight: 400;
+  line-height: 0.8;
+  text-transform: uppercase;
+  color: var(--signal);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.beer-text p {
+  max-width: 28rem;
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+.beer-now {
+  display: inline-block;
+  padding: 0.5rem 0.8rem;
+  border: var(--rule-frame) solid var(--ink);
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px var(--ink);
+  font-weight: 600;
+}
+@media (max-width: 48rem) {
+  .beer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The beer section's two ways in: big ruled rows, like the works. */
+.beer-links {
+  grid-column: 1 / -1;
+  margin: clamp(1rem, 3vw, 2rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule-frame) solid var(--ink);
+}
+.beer-links li {
+  border-bottom: var(--rule-frame) solid var(--ink);
+}
+.beer-links a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: clamp(0.75rem, 2vw, 1.5rem);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.beer-links a:hover {
+  color: var(--signal);
+}
+.beer-links a:active {
+  translate: 0 1px;
+}
+.beer-link-title {
+  font-family: var(--font-poster);
+  font-size: clamp(2.25rem, 6vw, 5.5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.beer-link-meta {
+  color: var(--ink-2);
+  font-size: 1.1rem;
+}
+.beer {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+.bar nav a[aria-current="page"] {
+  color: var(--signal);
+}
+.subpage {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+/* Scroll feel (layers.ts): the hero holds while the experience slides over it, then each
+   section's content arrives a little late and settles. Nothing else holds. */
+@media screen {
+  .layered main > .hero {
+    position: sticky;
+    top: 0;
+  }
+  .layered main > .hero > * {
+    translate: 0 calc(var(--cover, 0) * -4vh);
+    opacity: calc(1 - var(--cover, 0) * 0.35);
+  }
+  .layered main > section:not(.hero) {
+    position: relative;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.05 0 0 0 0.55 -0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") fixed,
+      var(--paper);
+  }
+  .layered main > .hero + section {
+    box-shadow: 0 -12px 28px -20px var(--shadow-layer);
+  }
+  .layered main > section:not(.hero, .marquee) > :not(.reveal),
+  .layered main > section:not(.hero, .marquee)::before {
+    translate: 0 calc((1 - var(--enter, 1)) * 6vh);
+  }
+}
+
+/* The brew: figures set big, the recipe as a ruled list, the steps on a line. */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1.5rem;
+  margin: 0 0 clamp(2rem, 4vw, 3rem);
+  padding: 0;
+  list-style: none;
+}
+.figures li {
+  display: grid;
+  gap: 0.25rem;
+  padding-top: 0.6rem;
+  border-top: var(--rule-frame) solid var(--ink);
+}
+.figures .num {
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 0.9;
+}
+.figures li > span:last-child {
+  color: var(--ink-soft);
+}
+.brew-ingredients {
+  max-width: 52rem;
+  font-size: 1.1rem;
+}
+.brew-ingredients div {
+  grid-template-columns: 9rem minmax(0, 1fr);
+}
+.brew-steps-title {
+  margin: clamp(2.5rem, 5vw, 4rem) 0 1rem;
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.track {
+  display: block;
+  width: 100%;
+  height: 1.25rem;
+  fill: var(--ink);
+}
+.track .tick {
+  fill: var(--signal);
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 1rem 0 0;
+  padding: 0 0 clamp(3rem, 6vw, 5rem);
+  list-style: none;
+}
+.steps .num {
+  display: block;
+  color: var(--signal);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 0.9;
+}
+.steps h4 {
+  margin: 0.4rem 0 0.25rem;
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.steps p {
+  margin: 0;
+}
+@media (max-width: 48rem) {
+  .track {
+    display: none;
+  }
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+  .steps .num {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 40rem) {
+  .materials div,
+  .brew-ingredients div {
+    grid-template-columns: 6rem minmax(0, 1fr);
+  }
+}
+
+/* Footer: a heavy rule, the links, the name. */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem 3rem;
+  border-top: var(--rule-bar) solid var(--ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.foot p {
+  margin: 0;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .work-track,
   .work-info,
   .work-view,
   .reveal-pane,
-  .reveal img {
+  .reveal img,
+  .bar .cv,
+  .beer-links a {
     transition: none;
     animation: none !important;
   }
@@ -675,58 +1033,6 @@ a {
   }
 }
 
-/* Beer: the one non-technical moment. */
-.beer {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1rem clamp(2rem, 6vw, 5rem);
-  align-items: end;
-  padding-block: clamp(2rem, 6vw, 5rem);
-}
-.beer-title {
-  margin: 0;
-  font-size: clamp(3.5rem, 15vw, 11rem);
-  font-weight: 800;
-  line-height: 0.82;
-  letter-spacing: -0.05em;
-}
-.beer-text p {
-  max-width: 28rem;
-  margin: 0 0 1rem;
-}
-.beer-now {
-  display: inline-block;
-  padding: 0.5rem 0.75rem;
-  border: 2px solid var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-}
-@media (max-width: 48rem) {
-  .beer {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* Footer */
-.foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-block: 1.5rem 3rem;
-  border-top: 3px solid var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-}
-.foot nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-}
-.foot p {
-  margin: 0;
-}
-
 @media print {
   body {
     background: none;
@@ -734,13 +1040,17 @@ a {
   }
   .marquee,
   .skip,
-  .reveal {
+  .js .reveal,
+  .bar nav {
     display: none;
   }
   .work {
     break-inside: avoid;
   }
-  .hero-line {
-    font-size: 4rem;
+  .hero-name {
+    font-size: 5rem;
+  }
+  .hero-lines {
+    font-size: 3rem;
   }
 }

@@ -14,13 +14,14 @@ src/
   content.config.ts       schemas: works, education, interests (every string in fr and en)
   content/works.yaml      the five fiches: forge, cea, redpill, homelab, atelier
   content/education.yaml  content/interests.yaml (the beer line, with its "now")
+  content/brews.yaml      the brew in progress, shown on /brassin/ and /en/brew/
   profile.ts              name, links, CV paths, what I am looking for
   i18n.ts                 UI strings, t(lang, key), path(lang)
   dates.ts  tools.ts      date formatting; the 30 marquee logos
   layouts/Base.astro      head, fonts, CSS, the one script
-  components/             Hero, Works, Work, Education, Marquee, Beer, Footer
+  components/             Hero, Works, Work, Education, Marquee, Beer, Brew, Footer
   views/Home.astro        the page for one language
-  pages/                  index (fr), en/index, 404
+  pages/                  index (fr), en/index, 404, brassin/ and en/brew/
   styles/                 tokens.css (palette, type), page.css
   scripts/hash-open.ts    opens the fiche named by the URL hash; opens all of them to print
 public/                   CV PDFs, logos, placeholder photos, favicon
@@ -56,12 +57,22 @@ them and set `placeholder: false` in `works.yaml`.
 
 ## Design
 
-"The project sheet": works are presented like an architecture office presents its buildings.
-Cream paper (`#f1ede4`), warm ink (`#16140f`), one signal colour (`#e8431c`) used only for work
-numbers and impact figures. Hanken Grotesk 800 for titles, IBM Plex Mono for labels and
-materials, self-hosted. Oversized type only where it matters (hero, impact titles); body text
-and materials stay calm. Light mode only. The CSP allows nothing inline, so there is no
-`<style>`, no inline script and no `style=` anywhere.
+"Broadside": the page reads like a printed bill. Newsprint paper (`--paper`) with a light grain,
+warm ink, one vermilion (`--signal`) for numbers and the open work. League Gothic for the poster
+type (the name, work names, impact titles), Bevan for section heads, Archivo Narrow for text, all
+self-hosted. Heavy 5px rules between sections, double-ruled frames around the homelab flow. Light
+mode only. The CSP allows nothing inline, so there is no `<style>`, no inline script and no
+`style=` anywhere.
+
+Motion (`scripts/layers.ts`): the hero holds while the experience slides over it, then each
+section's content arrives a little late and settles. Reduced motion turns it off; without JS the
+page scrolls flat.
+
+## Beer
+
+The home page's beer section links to Untappd (`profile.links.untappd`), where the beers are
+rated, and to the brew page: `/brassin/` and `/en/brew/`, built from `content/brews.yaml` (the first
+entry is shown). To change the brew, edit that file and tag a release.
 
 ## Delivery
 

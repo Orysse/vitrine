@@ -10,8 +10,8 @@
   start: "2026-02"
   end: null
   tag:
-    fr: "Forge EPITA · 6 sites · 1000+ postes"
-    en: "Forge EPITA · 6 sites · 1000+ machines"
+    fr: "6 sites, plus de 1000 postes"
+    en: "6 sites, over 1000 machines"
   line:
     fr: "Les images NixOS qui démarrent en réseau sur tout le parc de l'école."
     en: "The NixOS images that boot over the network on the school's whole machine fleet."
@@ -61,8 +61,8 @@
   start: "2025-09"
   end: "2026-01"
   tag:
-    fr: "CEA Saclay · TRUST · simulation thermohydraulique"
-    en: "CEA Saclay · TRUST · thermohydraulics simulation"
+    fr: "TRUST, simulation thermohydraulique"
+    en: "TRUST, thermohydraulics simulation"
   line:
     fr: "La CI de TRUST, un script lancé chaque nuit sur des PC de chercheurs, refaite sur GitLab CI."
     en: "TRUST's CI, a script run every night on researchers' PCs, rebuilt on GitLab CI."
@@ -72,8 +72,8 @@
   body:
     - fr: "TRUST est la plateforme de simulation thermohydraulique du CEA. Sa CI était un script shell lancé chaque nuit sur les PC des chercheurs, laissés allumés pour l'occasion."
       en: "TRUST is the CEA's thermohydraulics simulation platform. Its CI was a shell script run every night on researchers' PCs, left switched on for the purpose."
-    - fr: "Je l'ai revue pour qu'elle réponde mieux au besoin et s'exécute de façon plus standard : pipelines GitLab CI/CD, runners GitLab, cache d'artefacts S3 sur MinIO, supervision Prometheus et Grafana déployés en code. Les tests de non-régression des projets satellites de TRUST (Baltik) sont branchés au pipeline principal."
-      en: "I reworked it to fit the need better and to run in a more standard way: GitLab CI/CD pipelines, GitLab runners, an S3 artifact cache on MinIO, Prometheus and Grafana monitoring deployed as code. The non-regression tests of TRUST's satellite projects (Baltik) are plugged into the main pipeline."
+    - fr: "Je l'ai refaite sur GitLab : pipelines GitLab CI/CD, runners GitLab, cache d'artefacts S3 sur MinIO, supervision Prometheus et Grafana déployés en code. Les tests de non-régression des projets satellites de TRUST (Baltik) sont branchés au pipeline principal."
+      en: "I rebuilt it on GitLab: GitLab CI/CD pipelines, GitLab runners, an S3 artifact cache on MinIO, Prometheus and Grafana monitoring deployed as code. The non-regression tests of TRUST's satellite projects (Baltik) are plugged into the main pipeline."
   materials:
     - { key: { fr: ci, en: ci }, value: GitLab CI }
     - { key: { fr: runners, en: runners }, value: GitLab Runner }
@@ -94,8 +94,8 @@
   start: "2024-07"
   end: "2024-08"
   tag:
-    fr: "Migration vers Kubernetes · OVHcloud"
-    en: "Migration to Kubernetes · OVHcloud"
+    fr: "Migration vers Kubernetes, OVHcloud"
+    en: "Migration to Kubernetes, OVHcloud"
   line:
     fr: "Une infrastructure migrée vers un cluster Kubernetes sur OVHcloud."
     en: "An infrastructure migrated to a Kubernetes cluster on OVHcloud."
@@ -128,8 +128,8 @@
   start: null
   end: null
   tag:
-    fr: "NixOS · Kubernetes · Cilium · Flux"
-    en: "NixOS · Kubernetes · Cilium · Flux"
+    fr: "NixOS, Kubernetes, Cilium, Flux"
+    en: "NixOS, Kubernetes, Cilium, Flux"
   line:
     fr: "Une bibliothèque Nix pour définir ce qu'est un cluster, et sa topologie écrite en code."
     en: "A Nix library to define what a cluster is, with its topology written as code."
@@ -141,8 +141,6 @@
       en: "A Nix library defines what a cluster is. A single topology file describes the network, the host and the nodes: adding a node means adding an entry. The Kubernetes nodes have a tmpfs root and start fresh at every boot, the state lives elsewhere."
     - fr: "Cilium refuse tout par défaut et chaque flux est écrit dans Git. Les secrets sont dans OpenBao, l'accès passe par des passkeys, et CrowdSec filtre l'entrée publique."
       en: "Cilium denies everything by default and every flow is written in Git. Secrets live in OpenBao, access goes through passkeys, and CrowdSec filters the public entry point."
-    - fr: "Je sais que ce n'est pas de la production, mais je le construis comme si ça en était."
-      en: "I know it is not production, but I build it as if it were."
   materials:
     - { key: { fr: topologie, en: topology }, value: { fr: "Nix, un fichier de topologie", en: "Nix, a single topology file" } }
     - { key: { fr: nœuds, en: nodes }, value: { fr: "Kubernetes (k3s), racine en tmpfs", en: "Kubernetes (k3s), tmpfs root" } }
@@ -165,16 +163,16 @@
   start: "2024"
   end: null
   tag:
-    fr: "Vice-trésorier · tech lead"
-    en: "Vice-treasurer · tech lead"
+    fr: "Vice-trésorier et tech lead"
+    en: "Vice-treasurer and tech lead"
   line:
     fr: "Je maintiens l'infrastructure de l'association sur de vrais serveurs : Proxmox et Kubernetes."
     en: "I maintain the association's infrastructure on real servers: Proxmox and Kubernetes."
   impact:
-    fr: "Une infra d'association, sur du vrai matériel."
-    en: "An association's infrastructure, on real hardware."
+    fr: "L'infra de l'association, sur ses propres serveurs."
+    en: "The association's infrastructure, on its own servers."
   body:
-    - fr: "Je suis vice-trésorier et tech lead de l'association. J'y maintiens l'infrastructure sur des serveurs physiques : les VMs tournent sous Proxmox, les services sont déployés sur Kubernetes. J'y ai aussi installé OpenStack, d'abord à distance depuis l'Indonésie en 2024. Il fonctionnait, mais les besoins de l'association n'en demandaient pas tant : j'y ai renoncé."
+    - fr: "Je maintiens l'infrastructure de l'association sur des serveurs physiques : VMs sous Proxmox, services sur Kubernetes. J'y avais aussi monté OpenStack, à distance depuis l'Indonésie en 2024. Il fonctionnait, mais c'était plus que ce dont l'association avait besoin, alors je l'ai retiré."
       en: "I am vice-treasurer and tech lead of the association. I maintain its infrastructure on physical servers: the VMs run on Proxmox, the services are deployed on Kubernetes. I also set up OpenStack there, first remotely from Indonesia in 2024. It worked, but the association's needs did not call for that much, so I dropped it."
   materials:
     - { key: { fr: serveurs, en: servers }, value: "bare metal" }

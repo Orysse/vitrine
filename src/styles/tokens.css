@@ -1,15 +1,25 @@
 :root {
-  /* Palette: paper, ink, and one signal. --signal is only for work numbers and impact figures. */
-  --paper: #f1ede4;
-  --ink: #16140f;
-  --signal: #e8431c;
-  --ink-soft: #5b564a; /* secondary text, 5.9:1 on --paper */
-  --hair: #16140f40; /* thin rules between materials */
+  /* Broadside: newsprint paper, warm ink, one vermilion. --signal marks numbers and figures only. */
+  --paper: oklch(92% 0.028 88);
+  --paper-2: oklch(88.5% 0.032 88);
+  --ink: oklch(18% 0.01 50);
+  --ink-2: oklch(30% 0.012 50);
+  --signal: oklch(53% 0.19 33);
+  --ink-soft: oklch(43% 0.02 62); /* secondary text, about 5.8:1 on --paper */
+  --hair: oklch(18% 0.01 50 / 0.3); /* thin rules between rows */
+  --shadow-layer: oklch(18% 0.01 50 / 0.35); /* the edge of a section sliding over another */
 
-  --font-display: "Hanken Grotesk", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  /* A condensed poster face for big type, a slab for headings, a narrow grotesque for text. */
 
-  --gutter: clamp(1rem, 4vw, 3rem);
+  --font-poster: "League Gothic", "Impact", sans-serif;
+  --font-head: "Bevan", Georgia, serif;
+  --font-body: "Archivo Narrow", "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-code: ui-monospace, "SFMono-Regular", monospace;
+
+  --rule-bar: 5px;
+  --rule-frame: 3px;
+
+  --gutter: clamp(1rem, 4vw, 4rem);
   --measure: 38rem;
   --max: 90rem;
 }

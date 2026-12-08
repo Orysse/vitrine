@@ -2,6 +2,17 @@
 
 One entry per tag. Each tag publishes `ghcr.io/orysse/vitrine:X.Y.Z`.
 
+## 2.2.0 (2026-12-08)
+
+Broadside: the page reads like a printed bill.
+
+- New look: newsprint paper with a light grain, warm ink, one vermilion; League Gothic for the poster type, Bevan for headings, Archivo Narrow for text, self-hosted. Heavy rules, double-ruled frames.
+- Hero: the name and "Systèmes, réseaux, sécurité." set to the full width; status "Étudiant SRS, EPITA 2027". The internship search is gone.
+- Plainer copy across the fiches; "Ouvrages" becomes "Expérience"; no more middle-dot meta lines.
+- Header nav to the sections, the brew page and Untappd; Untappd and ListenBrainz in the footer.
+- Beer: links to the Untappd profile and to a new brew page, `/brassin/` and `/en/brew/` (recipe, figures, schedule).
+- Motion: the hero holds while the experience slides over it, then sections settle in gently; slower name ticker and logo marquee. Off with reduced motion and without JS.
+
 ## 2.1.1 (2026-10-18)
 
 - Blob: moving quickly across rows no longer freezes a wipe or shows the bare backing; wipes stack and finish under the next one. Wipes are faster and the wave is gentler.

@@ -11,14 +11,12 @@ const { lang } = Astro.props;
 <section class="hero wrap" aria-labelledby="hero-title">
   <h1 id="hero-title">
     <span class="hero-name">{profile.name}</span>
-    <span class="hero-line">{t(lang, "hero.line1")}</span>
-    <span class="hero-line">{t(lang, "hero.line2")}</span>
-    <span class="hero-line">{t(lang, "hero.line3")}</span>
+    <span class="hero-lines">{t(lang, "hero.line1")} {t(lang, "hero.line2")} {t(lang, "hero.line3")}</span>
   </h1>
   <div class="hero-meta">
     <p>{t(lang, "hero.role")}</p>
     <div class="hero-side">
-      <p class="hero-looking">{profile.looking[lang]}.</p>
+      <p class="hero-status">{profile.status[lang]}</p>
     </div>
   </div>
 </section>

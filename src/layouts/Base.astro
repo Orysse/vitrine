@@ -1,19 +1,21 @@
 ---
-import "@fontsource/hanken-grotesk/latin-400.css";
-import "@fontsource/hanken-grotesk/latin-800.css";
-import "@fontsource/ibm-plex-mono/latin-400.css";
-import "@fontsource/ibm-plex-mono/latin-500.css";
+import "@fontsource/league-gothic/latin-400.css";
+import "@fontsource/bevan/latin-400.css";
+import "@fontsource/archivo-narrow/latin-400.css";
+import "@fontsource/archivo-narrow/latin-600.css";
 import "../styles/tokens.css";
 import "../styles/page.css";
-import { langs, path, t, type Lang } from "../i18n";
+import { langs, pages, path, t, type Lang } from "../i18n";
 import { profile } from "../profile";
 
 interface Props {
   lang: Lang;
   title: string;
   description: string;
+  /** This page in every language; the home page by default. */
+  paths?: Record<Lang, string>;
 }
-const { lang, title, description } = Astro.props;
+const { lang, title, description, paths = { fr: path("fr"), en: path("en") } } = Astro.props;
 const other: Lang = lang === "fr" ? "en" : "fr";
 const site = Astro.site ?? new URL("https://vitrine.abe.lc");
 ---
@@ -26,23 +28,30 @@ const site = Astro.site ?? new URL("https://vitrine.abe.lc");
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href={new URL(path(lang), site)} />
-    {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(path(l), site)} />)}
+    <link rel="canonical" href={new URL(paths[lang], site)} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(paths[l], site)} />)}
   </head>
   <body>
     <a class="skip" href="#main">{t(lang, "nav.skip")}</a>
     <header class="bar wrap">
       <a
-        href={path(other)}
+        href={paths[other]}
         hreflang={other}
         lang={other}
         aria-label={t(lang, "lang.switch.label")}>{t(lang, "lang.switch")}</a
       >
+      <nav aria-label={t(lang, "nav.label")}>
+        <a href={path(lang, "works")}>{t(lang, "works.title")}</a>
+        <a href={path(lang, "education")}>{t(lang, "education.title")}</a>
+        <a href={profile.links.untappd}>{t(lang, "nav.beers")}</a>
+        <a href={pages.brew[lang]} aria-current={paths[lang] === pages.brew[lang] ? "page" : undefined}>{t(lang, "nav.brew")}</a>
+      </nav>
       <a class="cv" href={profile.cv[lang]}>{t(lang, "bar.cv")}</a>
     </header>
     <slot />
     <script>
       import "../scripts/hash-open.ts";
+      import "../scripts/layers.ts";
     </script>
   </body>
 </html>

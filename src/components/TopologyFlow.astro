@@ -13,20 +13,20 @@ const copy = {
     caption: "Du fichier de topologie au cluster",
     steps: [
       {
-        label: "1 · écrire",
+        label: "1. Écrire",
         title: "topology.nix",
         text: "Réseau, hôtes, nœuds, point d'entrée : un seul fichier. Ajouter un nœud tient en une entrée.",
         code: 'kube-4 = { role = "agent"; … };',
       },
       {
-        label: "2 · vérifier",
+        label: "2. Vérifier",
         title: "schéma et règles",
         text: "IP en double, IP hors du sous-réseau, nœud rattaché à un hôte inconnu, aucun serveur.",
         code: "nix flake check",
         note: "Ça échoue avant tout déploiement.",
       },
       {
-        label: "3 · générer",
+        label: "3. Générer",
         title: "ce que la topologie produit",
         parts: [
           "L'hôte : réseau, stockage, secrets.",
@@ -35,7 +35,7 @@ const copy = {
         ],
       },
       {
-        label: "4 · livrer",
+        label: "4. Livrer",
         title: "deploy-rs",
         text: "Retour arrière automatique si le déploiement casse l'hôte.",
         parts: [
@@ -49,20 +49,20 @@ const copy = {
     caption: "From the topology file to the cluster",
     steps: [
       {
-        label: "1 · write",
+        label: "1. Write",
         title: "topology.nix",
         text: "Network, hosts, nodes, entry point: a single file. Adding a node is one entry.",
         code: 'kube-4 = { role = "agent"; … };',
       },
       {
-        label: "2 · check",
+        label: "2. Check",
         title: "schema and rules",
         text: "Duplicate IPs, IPs outside the subnet, a node tied to an unknown host, no server.",
         code: "nix flake check",
         note: "It fails before anything is deployed.",
       },
       {
-        label: "3 · generate",
+        label: "3. Generate",
         title: "what the topology produces",
         parts: [
           "The host: network, storage, secrets.",
@@ -71,7 +71,7 @@ const copy = {
         ],
       },
       {
-        label: "4 · ship",
+        label: "4. Ship",
         title: "deploy-rs",
         text: "Automatic rollback if the deployment breaks the host.",
         parts: [

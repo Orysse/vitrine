@@ -1,0 +1,38 @@
+# The brew in progress (the first entry is shown). Recipe by Juls, Rolling Beers.
+- id: sour-orange-sanguine
+  name: { fr: "Sour orange sanguine", en: "Blood orange sour" }
+  style:
+    fr: "Sour en co-pitch, Philly Sour puis Kveik Voss"
+    en: "Co-pitched sour, Philly Sour then Kveik Voss"
+  brewed: "2026-12-09"
+  recipe: "Juls, Rolling Beers"
+  figures:
+    - { value: "20 L", label: { fr: Volume, en: Volume } }
+    - { value: "1,037", label: { fr: "Densité initiale", en: "Original gravity" } }
+    - { value: "1,008", label: { fr: "Densité finale visée", en: "Target final gravity" } }
+    - { value: "5 %", label: { fr: "Alcool visé", en: "Target ABV" } }
+    - { value: "< 10", label: { fr: IBU, en: IBU } }
+  ingredients:
+    - key: { fr: Empâtage, en: Mash }
+      value: { fr: "67 °C, 60 min, mash-out à 75 °C", en: "67 °C, 60 min, mash-out at 75 °C" }
+    - key: { fr: Grains, en: Grains }
+      value: { fr: "Pilsen 1,8 kg, blé clair 1,2 kg, flocons d'avoine 300 g", en: "Pilsner 1.8 kg, pale wheat 1.2 kg, oat flakes 300 g" }
+    - key: { fr: Houblon, en: Hops }
+      value: { fr: "Amarillo 50 g, hopstand à 90 °C, 20 min", en: "Amarillo 50 g, hopstand at 90 °C, 20 min" }
+    - key: { fr: Levures, en: Yeasts }
+      value: { fr: "Philly Sour 11 g, Kveik Voss 7 g", en: "Philly Sour 11 g, Kveik Voss 7 g" }
+    - key: { fr: Fruit, en: Fruit }
+      value: { fr: "Purée d'orange sanguine, 1 L", en: "Blood orange purée, 1 L" }
+  steps:
+    - day: 0
+      title: { fr: Brassage, en: "Brew day" }
+      text: { fr: "Philly Sour seule, pour l'acidité.", en: "Philly Sour alone, for the acidity." }
+    - day: 4
+      title: { fr: "Kveik Voss", en: "Kveik Voss" }
+      text: { fr: "Prend le relais, pousse l'orange.", en: "Takes over, lifts the orange." }
+    - day: 18
+      title: { fr: "Orange sanguine", en: "Blood orange" }
+      text: { fr: "1 L de purée, vers 1,008.", en: "1 L of purée, around 1.008." }
+    - day: 32
+      title: { fr: Bouteilles, en: Bottling }
+      text: { fr: "Cold crash, puis 6 à 7 g/L de sucre.", en: "Cold crash, then 6 to 7 g/L of sugar." }

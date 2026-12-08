@@ -1,0 +1,77 @@
+---
+import { getCollection } from "astro:content";
+import { t, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  /** On its own page the title is the page's h1. */
+  standalone?: boolean;
+}
+const { lang, standalone = false } = Astro.props;
+const Title = standalone ? "h1" : "h2";
+
+const brew = (await getCollection("brews"))[0]?.data;
+const date = brew && new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(brew.brewed));
+// The steps sit on a line scaled to the last one.
+const last = brew ? Math.max(...brew.steps.map((s) => s.day), 1) : 1;
+---
+
+{
+  brew && (
+    <section class="brew wrap" id="brew" aria-labelledby="brew-title">
+      <div class="sec-head">
+        <div>
+          <Title id="brew-title" class="sec-title">{brew.name[lang]}</Title>
+          <p class="lead">
+            {t(lang, "brew.kicker")}. {brew.style[lang]}. {t(lang, "brew.recipe")} {brew.recipe}.
+          </p>
+        </div>
+        <p class="sec-count">
+          <span class="num">{date}</span> {t(lang, "brew.brewed").toLowerCase()}
+        </p>
+      </div>
+
+      <ul class="figures" aria-label={t(lang, "brew.figures")}>
+        {
+          brew.figures.map((f) => (
+            <li>
+              <span class="num">{f.value}</span>
+              <span>{f.label[lang]}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <dl class="materials brew-ingredients">
+        {
+          brew.ingredients.map((m) => (
+            <div>
+              <dt>{m.key[lang]}</dt>
+              <dd>{m.value[lang]}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <h3 class="brew-steps-title">{t(lang, "brew.steps")}</h3>
+      <svg class="track" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <rect y="1.5" width="100" height="1" />
+        {brew.steps.map((s) => <rect class="tick" x={Math.min((s.day / last) * 100, 99)} width="1" height="4" />)}
+      </svg>
+      <ol class="steps">
+        {
+          brew.steps.map((s) => (
+            <li>
+              <span class="num">
+                {t(lang, "brew.day")}
+                {s.day}
+              </span>
+              <h4>{s.title[lang]}</h4>
+              <p>{s.text[lang]}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  )
+}

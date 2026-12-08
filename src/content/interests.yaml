@@ -2,7 +2,7 @@
   order: 1
   label: { fr: Bière, en: Beer }
   text:
-    fr: "Brasseur amateur, et membre de LATEB, l'association de dégustation de bières de l'EPITA."
+    fr: "Brasseur amateur, membre de LATEB, l'association de dégustation de bières de l'EPITA."
     en: "Home brewer, and member of LATEB, EPITA's beer-tasting association."
   now:
     fr: "En ce moment : une sour à l'orange sanguine."

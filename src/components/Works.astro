@@ -10,8 +10,8 @@ const { lang } = Astro.props;
 const works = (await getCollection("works")).sort((a, b) => a.data.number - b.data.number);
 ---
 
-<section class="works wrap" aria-labelledby="works-title">
-  <h2 id="works-title" class="section-label">{t(lang, "works.title")}</h2>
+<section class="works wrap" id="works" aria-labelledby="works-title">
+  <h2 id="works-title" class="sec-title">{t(lang, "works.title")}</h2>
   {works.map((work) => <Work id={work.id} work={work.data} lang={lang} />)}
   <div class="reveal" aria-hidden="true">
     <div class="reveal-pane">

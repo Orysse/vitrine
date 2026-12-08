@@ -1,5 +1,7 @@
 // Opens the fiche named by the URL hash. Without this script the fiches still open and
 // close by themselves: this only handles deep links.
+document.documentElement.classList.add("js");
+
 function openFromHash(): void {
   let id = location.hash.slice(1);
   try {

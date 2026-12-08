@@ -13,12 +13,12 @@ for (const route of ["/", "/en/"]) {
       expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
     });
 
-    test("the display face is Hanken Grotesk and the page is paper", async ({ page }) => {
+    test("the poster face is League Gothic and the page is paper", async ({ page }) => {
       await page.goto(route);
       const family = await page.locator("h1").evaluate((el) => getComputedStyle(el).fontFamily);
-      expect(family.replace(/["']/g, "")).toMatch(/^Hanken Grotesk/);
+      expect(family.replace(/["']/g, "")).toMatch(/^League Gothic/);
       const bg = await page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor);
-      expect(bg).toBe("rgb(241, 237, 228)");
+      expect(bg).toBe("oklch(0.92 0.028 88)");
     });
 
     test("the display font is actually loaded", async ({ page }) => {
@@ -30,7 +30,7 @@ for (const route of ["/", "/en/"]) {
           .filter((f) => f.status === "loaded")
           .map((f) => `${f.family.replace(/["']/g, "")} ${f.weight}`);
       });
-      expect(loaded).toContain("Hanken Grotesk 800");
+      expect(loaded).toContain("League Gothic 400");
     });
   });
 }

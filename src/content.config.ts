@@ -55,7 +55,18 @@ const work = z
     path: ["figure"],
   });
 
+const brew = z.object({
+  name: l10n,
+  style: l10n,
+  brewed: z.iso.date(),
+  recipe: z.string(),
+  figures: z.array(z.object({ value: z.string(), label: l10n })),
+  ingredients: z.array(z.object({ key: l10n, value: l10n })),
+  steps: z.array(z.object({ day: z.number().int().min(0), title: l10n, text: l10n })).min(1),
+});
+
 export const collections = {
+  brews: defineCollection({ loader: file("src/content/brews.yaml"), schema: brew }),
   works: defineCollection({ loader: file("src/content/works.yaml"), schema: work }),
   education: defineCollection({ loader: file("src/content/education.yaml"), schema: entry }),
   interests: defineCollection({

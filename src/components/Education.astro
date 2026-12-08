@@ -15,8 +15,8 @@ const entries = (await getCollection("education")).sort((a, b) =>
 );
 ---
 
-<section class="education wrap" aria-labelledby="education-title">
-  <h2 id="education-title" class="section-label">{t(lang, "education.title")}</h2>
+<section class="education wrap" id="education" aria-labelledby="education-title">
+  <h2 id="education-title" class="sec-title">{t(lang, "education.title")}</h2>
   <ul>
     {
       entries.map((e) => (
