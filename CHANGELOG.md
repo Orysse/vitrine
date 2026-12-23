@@ -2,6 +2,10 @@
 
 One entry per tag. Each tag publishes `ghcr.io/orysse/vitrine:X.Y.Z`.
 
+## 3.0.2 (2026-12-23)
+
+- Factual descriptions again; the homelab entry no longer says the cluster is described in Nix.
+
 ## 3.0.1 (2026-12-23)
 
 - The convection film fades back to rest instead of being wiped, so the loop has no cut.
