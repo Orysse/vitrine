@@ -66,7 +66,7 @@ const [first, last] = profile.name.split(" ");
               <figure class="flow">
                 <img src="/img/dc-ivry.jpg" width="480" height="640" alt="" />
                 <canvas hidden aria-hidden="true" />
-                <video hidden src="/convection.webm" width="480" height="960" preload="none" muted playsinline />
+                <video hidden src="/convection.webm" width="480" height="960" preload="none" loop muted playsinline />
                 <figcaption hidden>
                   <span>
                     {t(lang, "flow.trust")} <a href={profile.links.simulation}>{t(lang, "flow.source")}</a>

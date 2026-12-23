@@ -2,6 +2,11 @@
 
 One entry per tag. Each tag publishes `ghcr.io/orysse/vitrine:X.Y.Z`.
 
+## 3.0.1 (2026-12-23)
+
+- The convection film fades back to rest instead of being wiped, so the loop has no cut.
+- Plainer, more personal copy.
+
 ## 3.0.0 (2026-12-23)
 
 Redone from zero: a small page about who I am.

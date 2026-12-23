@@ -10,7 +10,7 @@ const ui = {
     "site.description":
       "Abel Chartier, étudiant ingénieur à l’EPITA en système, réseau et sécurité, à Paris.",
     "flow.trust": "Convection de Rayleigh-Bénard, calculée avec TRUST.",
-    "flow.source": "Le cas",
+    "flow.source": "Voir le calcul",
     "flow.pause": "Pause",
     "flow.play": "Lecture",
     "homelab.reboot": "Redémarrer un nœud",
@@ -26,7 +26,7 @@ const ui = {
     "site.description":
       "Abel Chartier, engineering student at EPITA in systems, networks and security, in Paris.",
     "flow.trust": "Rayleigh-Bénard convection, computed with TRUST.",
-    "flow.source": "The case",
+    "flow.source": "See the case",
     "flow.pause": "Pause",
     "flow.play": "Play",
     "homelab.reboot": "Restart a node",

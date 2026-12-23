@@ -15,8 +15,8 @@ export type Entry = {
 const same = (s: string): L10n => ({ fr: s, en: s });
 
 export const intro: L10n = {
-  fr: "J’habite à Paris et je termine mes études d’ingénieur à l’EPITA, en système, réseau et sécurité. À côté, je brasse de la bière, je joue du piano et je m’occupe de mon homelab.",
-  en: "I live in Paris and I am finishing my engineering degree at EPITA, in systems, networks and security. Outside of that, I brew beer, play the piano and look after my homelab.",
+  fr: "J’habite à Paris et je finis mes études d’ingénieur à l’EPITA, en système, réseau et sécurité. Le reste du temps, je brasse de la bière, je joue du piano ou je bricole mon homelab.",
+  en: "I live in Paris and I’m finishing my engineering degree at EPITA, in systems, networks and security. The rest of the time I brew beer, play the piano or tinker with my homelab.",
 };
 
 export const sections: { id: string; title: L10n; entries: Entry[] }[] = [
@@ -29,8 +29,8 @@ export const sections: { id: string; title: L10n; entries: Entry[] }[] = [
         title: same("La Forge, EPITA"),
         start: "2026-02",
         text: {
-          fr: "L’équipe infra de l’école, qui développe et héberge les outils pédagogiques. J’y travaille à temps partiel, sur les images NixOS des salles machines, l’intranet et le support aux enseignants et aux élèves.",
-          en: "The school’s infrastructure team, which develops and hosts the teaching tools. I work there part-time, on the NixOS images for the machine rooms, the intranet, and support for teachers and students.",
+          fr: "Je travaille à temps partiel dans l’équipe infra de l’école, celle qui développe et héberge les outils pédagogiques. Je m’occupe des images NixOS des salles machines et de l’intranet, et j’aide les profs et les élèves quand quelque chose coince.",
+          en: "I work part-time in the school’s infrastructure team, the one that builds and hosts the teaching tools. I look after the NixOS images for the machine rooms and the intranet, and I help teachers and students when something breaks.",
         },
       },
       {
@@ -39,8 +39,8 @@ export const sections: { id: string; title: L10n; entries: Entry[] }[] = [
         start: "2025-09",
         end: "2026-01",
         text: {
-          fr: "Pendant mon stage, j’ai refait l’intégration continue de TRUST, une plateforme de simulation thermohydraulique. Un script lancé la nuit sur des PC de chercheurs est devenu un pipeline GitLab CI.",
-          en: "During my internship I rebuilt the continuous integration of TRUST, a thermohydraulics simulation platform. A script run at night on researchers’ PCs became a GitLab CI pipeline.",
+          fr: "En stage, j’ai refait l’intégration continue de TRUST, leur plateforme de simulation thermohydraulique. Avant, c’était un script qui tournait la nuit sur des PC de chercheurs. Je l’ai remplacé par un pipeline GitLab CI.",
+          en: "As an intern, I rebuilt the continuous integration of TRUST, their thermohydraulics simulation platform. It used to be a script that ran at night on researchers’ PCs. I replaced it with a GitLab CI pipeline.",
         },
       },
       {
@@ -49,8 +49,8 @@ export const sections: { id: string; title: L10n; entries: Entry[] }[] = [
         start: "2024-07",
         end: "2024-08",
         text: {
-          fr: "Un stage de deux mois, pendant lequel j’ai participé à la migration d’une infrastructure vers Kubernetes, chez OVHcloud.",
-          en: "A two-month internship, during which I took part in moving an infrastructure to Kubernetes, at OVHcloud.",
+          fr: "Deux mois de stage, où j’ai aidé à migrer une infrastructure vers Kubernetes, chez OVHcloud.",
+          en: "A two-month internship where I helped move an infrastructure to Kubernetes, at OVHcloud.",
         },
       },
     ],
@@ -64,8 +64,8 @@ export const sections: { id: string; title: L10n; entries: Entry[] }[] = [
         title: same("EPITA"),
         start: "2022",
         text: {
-          fr: "Diplôme d’ingénieur, majeure Système, Réseau et Sécurité, promo 2027.",
-          en: "Engineering degree, Systems, Networks and Security major, class of 2027.",
+          fr: "Mon école d’ingénieurs. Je suis en majeure Système, Réseau et Sécurité, promo 2027.",
+          en: "My engineering school. I’m majoring in Systems, Networks and Security, class of 2027.",
         },
       },
       {
@@ -74,8 +74,8 @@ export const sections: { id: string; title: L10n; entries: Entry[] }[] = [
         start: "2024-02",
         end: "2024-07",
         text: {
-          fr: "Un semestre d’échange en Indonésie, à l’Institut Teknologi Sepuluh Nopember.",
-          en: "An exchange semester in Indonesia, at Institut Teknologi Sepuluh Nopember.",
+          fr: "J’ai passé un semestre d’échange en Indonésie, à l’Institut Teknologi Sepuluh Nopember.",
+          en: "I spent an exchange semester in Indonesia, at Institut Teknologi Sepuluh Nopember.",
         },
       },
     ],
@@ -88,8 +88,8 @@ export const sections: { id: string; title: L10n; entries: Entry[] }[] = [
         id: "beer",
         title: { fr: "Bière", en: "Beer" },
         text: {
-          fr: "Je brasse en amateur, et en ce moment c’est une sour à l’orange sanguine. Je fais aussi partie de LATEB, l’association de dégustation de l’EPITA.",
-          en: "I am a home brewer, and the current batch is a blood orange sour. I am also part of LATEB, EPITA’s beer-tasting association.",
+          fr: "Je brasse en amateur. En ce moment, c’est une sour à l’orange sanguine. Je suis aussi à LATEB, l’asso de dégustation de l’EPITA.",
+          en: "I brew at home. Right now it’s a blood orange sour. I’m also in LATEB, EPITA’s beer-tasting club.",
         },
         links: [{ label: "Untappd", url: profile.links.untappd }],
       },
@@ -106,8 +106,8 @@ export const sections: { id: string; title: L10n; entries: Entry[] }[] = [
         id: "homelab",
         title: same("Homelab"),
         text: {
-          fr: "Des machines NixOS et un cluster Kubernetes, le tout décrit en Nix. Ce site tourne dessus.",
-          en: "NixOS machines and a Kubernetes cluster, all described in Nix. This site runs on it.",
+          fr: "Des machines sous NixOS et un cluster Kubernetes, avec toute la config sur GitHub. C’est là que tourne ce site.",
+          en: "NixOS machines and a Kubernetes cluster, with all the config on GitHub. This site runs there.",
         },
         links: [
           { label: "homelab-nix", url: profile.links.homelabNix },
@@ -120,8 +120,8 @@ export const sections: { id: string; title: L10n; entries: Entry[] }[] = [
         title: same("L’Atelier, EPITA"),
         start: "2024",
         text: {
-          fr: "Je suis vice-trésorier et tech lead de cette association étudiante, et je m’occupe de ses serveurs.",
-          en: "I am vice-treasurer and tech lead of this student association, and I look after its servers.",
+          fr: "Une asso étudiante dont je suis vice-trésorier et tech lead. Je m’occupe aussi de ses serveurs.",
+          en: "A student club where I’m vice-treasurer and tech lead. I also look after the servers.",
         },
       },
     ],

@@ -8,7 +8,7 @@ precision highp float; precision highp sampler2D;
 in vec2 uv; out vec4 o;
 uniform sampler2D film; uniform vec2 size;
 uniform vec4 view;     // offset and size of the visible part of the box
-uniform float curtain; // share of the height already back at rest
+uniform float rest;    // 0: as computed, 1: back at the mean temperature
 // Cubic filtering, so the edges between colours are curves and not cells
 float T(vec2 q) {
   q = q * size - .5; vec2 f = fract(q), i = q - f + .5;
@@ -23,8 +23,8 @@ void main() {
   // Averaged over a few cells (a hundredth of the width), which evens out the 8-bit steps and the dithering of the video
   float t = 0.;
   for (int i = 0; i < 4; i++) t += .25 * T(q + (vec2(i & 1, i >> 1) - .5) * 4. / size);
+  t = mix(t, .5, rest);
   float e = fwidth(t) * .75 + 1e-4;
-  if (uv.y < curtain) t = .5; // the start of the computation: fluid at rest, mean temperature
   // Temperatures of -.12, -.04, .04 and .12, on the grey scale of simulation/film.mjs
   vec3 c = vec3(.110, .102, .090);
   c = mix(c, vec3(.357, .184, .125), smoothstep(-e, e, t - .248));
@@ -62,14 +62,16 @@ export function startFluid(figure: HTMLElement, still: boolean) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
   gl.uniform2f(gl.getUniformLocation(program, "size"), film.width, film.height);
-  const uView = gl.getUniformLocation(program, "view"), uCurtain = gl.getUniformLocation(program, "curtain");
+  const uView = gl.getUniformLocation(program, "view"), uRest = gl.getUniformLocation(program, "rest");
 
-  let running = !still, seen = false, ready = false, frame = 0, curtain = 0, before = 0;
+  let running = !still, seen = false, ready = false, frame = 0;
 
   function draw() {
     if (!ready) return;
     gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.RGBA, gl!.RGBA, gl!.UNSIGNED_BYTE, film);
-    gl!.uniform1f(uCurtain, curtain);
+    // The computation starts from a uniform temperature: the last seconds fade back to it, so the loop has no cut.
+    const x = Math.max(0, 1 - (film.duration - film.currentTime) / 4);
+    gl!.uniform1f(uRest, Math.min(1, x * x * (3 - 2 * x) * 1.02));
     gl!.drawArrays(gl!.TRIANGLES, 0, 3);
   }
   // Fill the figure, keep the cells square, and stand on the hot plate.
@@ -83,21 +85,15 @@ export function startFluid(figure: HTMLElement, still: boolean) {
     else gl!.uniform4f(uView, 0, 0, 1, 1 / shape);
     draw();
   }
-  function loop(now: number) {
+  function loop() {
     frame = requestAnimationFrame(loop);
-    // The film ends in full convection: a curtain at rest rises, and the computation starts again.
-    if (film.ended) {
-      curtain = Math.min(1, curtain + Math.min(0.05, (now - before) / 700));
-      if (curtain === 1) void film.play();
-    } else curtain = 0;
-    before = now;
     draw();
   }
   function update() {
     cancelAnimationFrame(frame);
     if (running && seen && ready && !document.hidden) {
       frame = requestAnimationFrame(loop);
-      if (!film.ended) void film.play().catch(() => {});
+      void film.play().catch(() => {});
     } else film.pause();
   }
   const label = () => (button.textContent = running ? button.dataset.pause! : button.dataset.play!);
