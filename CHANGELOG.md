@@ -2,6 +2,15 @@
 
 One entry per tag. Each tag publishes `ghcr.io/orysse/vitrine:X.Y.Z`.
 
+## 3.0.0 (2026-12-23)
+
+Redone from zero: a small page about who I am.
+
+- New look: a Bauhaus house of five flat planes; opening a room slides all the others. Jost, self-hosted.
+- The walls are springs: they can be grabbed and thrown. Rooms have their own URL.
+- A Rayleigh-Bénard convection computed with TRUST in the experience room, a playable piano, a node to restart.
+- Gone: the fiches, the logo marquee and the brew page. `/brassin/` and `/en/brew/` redirect to the beer entry.
+
 ## 2.2.1 (2026-12-08)
 
 - Brew: brew day moves to 10 December 2026.

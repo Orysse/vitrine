@@ -1,1056 +1,261 @@
-/* Hallmark · shape: Index-First (the works list) · genre: editorial · theme: broadside (by request) · job: hire · hero: Poster, set in type · nav: edge-aligned bar under a five-point rule · footer: links over a heavy rule · imagery: the user's photos and logos in the fiches · signature: the works list, names set huge, each opening on its fiche · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: V, the motion; softened the layered scroll to a short drift and a light fade */
-
-/* Broadside: a printed bill. Newsprint paper with a little grain, heavy rules and double-ruled
-   frames, a condensed poster face for the big type, a slab for headings, one vermilion. */
-
+/* A house of sliding partitions: five flat planes in a pinwheel, always filling the screen.
+   scripts/house.ts moves the walls; type is sized in container units, so it follows them. */
+:root {
+  --red: #b92f1a;
+  --ochre: #e5a823;
+  --black: #1c1a17;
+  --plaster: #e9e6df;
+  --pink: #dfa995;
+  --brown: #5b2f20;
+}
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  overflow-x: clip;
-}
-
-body {
   margin: 0;
-  overflow-x: clip;
-  /* Paper grain: a tiny noise tile over the paper colour (data: is allowed by the CSP). */
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.05 0 0 0 0.55 -0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
-    var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 1.125rem;
-  line-height: 1.5;
-  overflow-wrap: break-word;
 }
-
+html {
+  background: var(--black);
+  color: var(--black);
+  font: 400 1.125rem / 1.4 "Jost Variable", Futura, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
 a {
   color: inherit;
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
 }
 a:hover {
-  color: var(--signal);
+  text-decoration-thickness: 4px;
 }
-
 :focus-visible {
-  outline: 3px solid var(--signal);
+  outline: 3px solid currentcolor;
   outline-offset: 3px;
 }
-
-.wrap {
-  max-width: var(--max);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
-.num {
-  font-family: var(--font-poster);
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-}
-
-.skip {
-  position: absolute;
-  left: var(--gutter);
-  top: 0;
-  z-index: 10;
-  padding: 0.5rem 0.75rem;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 0.9rem;
-  transform: translateY(-120%);
-}
-.skip:focus {
-  transform: none;
-}
-
-/* Top bar: a heavy rule over it, a hairline under it. Language, sections, the CV. */
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  padding-block: 0.9rem;
-  border-top: var(--rule-bar) solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  font-size: 1rem;
-  font-weight: 600;
-}
-.bar a {
-  text-decoration: none;
-}
-.bar nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-}
-.bar nav a:hover {
-  text-decoration: underline;
-}
-.bar .cv {
-  padding: 0.45rem 1.1rem;
-  background: var(--ink);
-  color: var(--paper);
-  transition: background-color 0.2s;
-}
-.bar .cv:hover {
-  background: var(--signal);
-  color: var(--paper);
-}
-.bar .cv:active {
-  translate: 0 1px;
-}
-@media (max-width: 40rem) {
-  .bar nav {
-    order: 3;
-    width: 100%;
-  }
-}
-
-/* Hero: a poster set in type. The name fills the measure, the three words follow in vermilion.
-   Both are sized from the width of the column (container query units), per language. */
-.hero {
-  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 5vw, 3.5rem);
-}
-.hero h1 {
-  container-type: inline-size;
-  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
-  font-family: var(--font-poster);
-  font-weight: 400;
-  line-height: 1;
-  text-transform: uppercase;
-}
-.hero-name,
-.hero-lines {
-  display: block;
-  white-space: nowrap;
-}
-.hero-name {
-  --w: 4.22;
-  font-size: calc(100cqi / var(--w));
-}
-.hero-lines {
-  --w: 8.62;
-  margin-top: -0.04em;
-  color: var(--signal);
-  font-size: calc(100cqi / var(--w));
-}
-:lang(en) .hero-lines {
-  --w: 8.9;
-}
-
-.hero-meta {
-  display: grid;
-  grid-template-columns: minmax(0, var(--measure)) auto;
-  gap: 1.25rem 3rem;
-  align-items: end;
-  border-top: var(--rule-bar) solid var(--ink);
-  padding-top: 1rem;
-  font-size: 1.25rem;
-  line-height: 1.4;
-}
-.hero-meta p {
-  margin: 0;
-}
-.hero-side {
-  display: grid;
-  gap: 1.25rem;
-  min-width: 0;
-}
-.hero-status {
-  max-width: 24rem;
-  padding: 0.6rem 0.9rem;
-  border: var(--rule-frame) solid var(--ink);
-  box-shadow:
-    inset 0 0 0 3px var(--paper),
-    inset 0 0 0 4px var(--ink);
-  font-weight: 600;
-}
-@media (max-width: 48rem) {
-  .hero-meta {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* Section heads: the slab, in capitals, over a heavy rule. */
-.sec-title {
-  margin: 0;
-  text-wrap: balance;
-  font-family: var(--font-head);
-  font-size: clamp(1.75rem, 2.5vw + 1rem, 3.25rem);
-  font-weight: 400;
-  line-height: 1.05;
-  text-transform: uppercase;
-  overflow-wrap: break-word;
-  min-width: 0;
-}
-.works > .sec-title,
-.education > .sec-title {
-  margin-bottom: clamp(1.25rem, 3vw, 2rem);
-}
-.works,
-.education,
-.brew {
-  padding-top: clamp(3rem, 7vw, 6rem);
-}
-.works::before,
-.education::before,
-.brew::before {
-  content: "";
-  display: block;
-  height: var(--rule-bar);
-  margin-bottom: clamp(1.25rem, 3vw, 2rem);
-  background: var(--ink);
-}
-.lead {
-  max-width: var(--measure);
-  margin: 0.75rem 0 0;
-  font-size: 1.25rem;
-  color: var(--ink-2);
-}
-.sec-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1rem 3rem;
-  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
-}
-.sec-count {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-.sec-count .num {
-  display: block;
-  color: var(--signal);
-  font-size: clamp(3.5rem, 8vw, 7rem);
-  line-height: 0.85;
-}
-
-/* Works: a list of closed rows, one open at a time. */
-.works {
-  max-width: none;
-  padding-bottom: clamp(2rem, 5vw, 4rem);
-}
-.works::before {
-  max-width: calc(var(--max) - 2 * var(--gutter));
-  margin-inline: auto;
-}
-.works > .sec-title {
-  max-width: calc(var(--max) - 2 * var(--gutter));
-  margin-inline: auto;
-}
-.work {
-  border-top: var(--rule-frame) solid var(--ink);
-}
-.work:last-of-type {
-  border-bottom: var(--rule-frame) solid var(--ink);
-}
-.work summary {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) clamp(13rem, 20vw, 26rem);
-  gap: 0.75rem clamp(1rem, 3vw, 2.5rem);
-  align-items: center;
-  padding-block: clamp(1rem, 2.5vw, 2rem);
+button {
+  all: unset;
   cursor: pointer;
-  list-style: none;
 }
-.work summary::-webkit-details-marker {
-  display: none;
+button:disabled {
+  cursor: auto;
 }
-.work-n {
-  align-self: start;
-  min-width: 2ch;
-  color: var(--signal);
-  font-family: var(--font-head);
-  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-  line-height: 1;
+button:focus-visible {
+  outline: 3px solid currentcolor;
 }
-
-/* The name is set huge. The row is exactly as wide as the text, so at rest there is one copy.
-   On hover it scrolls by its own width, and a second copy slides in behind it; when the
-   pointer leaves, the lap in progress is finished. */
-.work-org {
-  width: fit-content;
-  max-width: 100%;
-  overflow: hidden;
-  font-family: var(--font-poster);
-  font-size: clamp(2.5rem, 8vw, 9rem);
-  font-weight: 400;
-  line-height: 0.9;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.work-track {
-  position: relative;
-  display: block;
-  width: max-content;
-  padding-right: 0.45em;
-}
-.work-dup {
-  position: absolute;
-  top: 0;
-  left: 100%;
-}
-.work-track {
-  animation: ticker 6s linear infinite paused;
-}
-.work-track.run {
-  animation-play-state: running;
-}
-@keyframes ticker {
-  to {
-    transform: translateX(-100%);
-  }
-}
-
-/* The right side: a few lines, swapped for "View" on hover. The framed label comes in from the side. */
-.work-side {
-  display: grid;
-  overflow: hidden;
-  font-size: clamp(1rem, 1.15vw, 1.2rem);
-  line-height: 1.4;
-  text-align: right;
-}
-.work-info,
-.work-view {
-  grid-area: 1 / 1;
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.work-info {
-  display: grid;
-  gap: 0.15rem;
-  align-content: center;
-  justify-items: end;
-}
-.work-view {
-  display: grid;
-  place-items: center;
-  min-height: clamp(3.25rem, 6vw, 5.5rem);
-  border: var(--rule-frame) solid currentColor;
-  box-shadow:
-    inset 0 0 0 3px var(--paper),
-    inset 0 0 0 4px var(--ink);
-  font-family: var(--font-poster);
-  font-size: clamp(1.5rem, 3vw, 3rem);
-  text-transform: uppercase;
-  transform: translateX(110%);
-}
-.work-view-close,
-.work[open] .work-view-open {
-  display: none;
-}
-.work[open] .work-view-close {
-  display: inline;
-}
-.work[open] .work-view {
-  transform: none;
-}
-.work[open] .work-info {
-  transform: translateX(-110%);
-}
-.work[open] .work-org {
-  color: var(--signal);
-}
-@media (hover: hover) and (min-width: 48.01rem) {
-  .work summary:hover .work-view {
-    transform: none;
-  }
-  .work summary:hover .work-info {
-    transform: translateX(-110%);
-  }
-}
-
-/* Phones, and anything without hover: no ticker, no swap, no blob. */
-@media (max-width: 48rem), (hover: none) {
-  .work summary {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      "n org view"
-      ". info info";
-    align-items: start;
-    gap: 0.5rem 0.9rem;
-    padding-block: 1.25rem;
-  }
-  .work-n {
-    grid-area: n;
-  }
-  .work-org {
-    grid-area: org;
-    overflow: visible;
-    font-size: clamp(2.25rem, 11vw, 3.5rem);
-    line-height: 0.95;
-    white-space: normal;
-  }
-  .work-track {
-    width: auto;
-    padding-right: 0;
-    animation: none;
-  }
-  .work-dup {
-    display: none;
-  }
-  .work-side {
-    display: contents;
-  }
-  .work-info {
-    grid-area: info;
-    justify-items: start;
-    font-size: 1rem;
-    text-align: left;
-    color: var(--ink-2);
-  }
-  .work-view {
-    grid-area: view;
-    min-height: 0;
-    padding: 0.35rem 0.8rem;
-    box-shadow: none;
-    border-width: 2px;
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    font-weight: 600;
-    text-transform: none;
-    transform: none;
-  }
-  .work[open] .work-info {
-    transform: none;
-  }
-  html.js .reveal {
-    display: none;
-  }
-}
-
-/* One shared blob, fixed to the viewport and behind the text (see hash-open.ts). */
-/* Without the script the blob never shows; the hidden state lives under .js. */
-.reveal {
-  display: none;
-}
-.js .reveal {
-  display: block;
-  position: fixed;
-  left: var(--x, 50%);
-  top: var(--y, 50%);
-  z-index: -1;
-  width: clamp(26rem, 44vw, 50rem);
-  aspect-ratio: 5 / 6;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-}
-.reveal-pane {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: var(--ink);
-  clip-path: var(--blob, none);
-  transition: opacity 0.25s;
-}
-.js .reveal-pane {
-  opacity: 0;
-}
-.js .reveal.show .reveal-pane {
-  opacity: 1;
-}
-.reveal img {
-  position: absolute;
-  inset: -12%;
-  width: 124%;
-  height: 124%;
-  object-fit: cover;
-  translate: var(--ix, 0) var(--iy, 0);
-}
-.js .reveal img {
-  opacity: 0;
-}
-.js .reveal img.leaving,
-.js .reveal img.on {
-  opacity: 1;
-}
-
-.work-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2rem clamp(2rem, 6vw, 5rem);
-  padding-block: 0.5rem clamp(2rem, 5vw, 3.5rem);
-}
-@media (min-width: 56rem) {
-  .work-body {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  }
-  .work-images,
-  .flow {
-    grid-column: 1 / -1;
-  }
-}
-.work-impact {
-  margin: 0 0 1.5rem;
-  font-family: var(--font-poster);
-  font-size: clamp(2.75rem, 7vw, 6.5rem);
-  font-weight: 400;
-  line-height: 0.92;
-  text-transform: uppercase;
-  overflow-wrap: break-word;
-  min-width: 0;
-}
-.figure {
-  font-size: 1.4em;
-  font-style: normal;
-  color: var(--signal);
-}
-.work-text p {
-  max-width: var(--measure);
-  margin: 0 0 1em;
-}
-
-.work-logo {
-  display: block;
-  width: min(12rem, 75%);
-  height: auto;
-  margin-bottom: 1.5rem;
-}
-.work-logo--wide {
-  width: min(18rem, 100%);
-}
-.work-logo--compact {
-  width: auto;
-  max-width: 40%;
-  height: 5rem;
-  object-fit: contain;
-  object-position: left;
-}
-
-/* Materials: a ruled list, key on the left in the muted ink. */
-.materials {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.45;
-  border-top: 2px solid var(--ink);
-}
-.materials div {
-  display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr);
-  gap: 0.75rem;
-  padding-block: 0.45rem;
-  border-bottom: 1px solid var(--hair);
-}
-.materials dt {
-  color: var(--ink-soft);
-}
-.materials dd {
-  margin: 0;
+h1,
+h2 {
   font-weight: 600;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  text-transform: lowercase; /* the Bauhaus wrote everything in lower case from 1925 */
+}
+h3 {
+  font-size: 1.45em;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.dates {
+  font-weight: 500;
+}
+article p:not(.dates) {
+  margin-top: 0.35rem;
 }
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
-  margin: 1.25rem 0 0;
-  font-size: 1rem;
+  gap: 0 1rem;
 }
-.links-label {
-  color: var(--ink-soft);
-}
-
-/* Photos keep their own ratio, in a double-ruled frame. */
-.work-images {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 1rem;
-}
-.work-images img {
+img,
+svg {
   display: block;
-  width: auto;
-  max-width: 100%;
-  height: 24rem;
-  padding: 8px;
-  border: var(--rule-frame) solid var(--ink);
-  background: var(--paper);
-}
-@media (max-width: 40rem) {
-  .work-images img {
-    width: 100%;
-    height: auto;
-  }
 }
 
-/* Homelab: the path from one file to a cluster. A row of frames on wide screens, a column on phones. */
-.flow {
-  margin: 0;
+.name { background: var(--plaster); }
+.work { background: var(--red); color: var(--plaster); }
+.study { background: var(--ochre); }
+.side { background: var(--black); color: var(--plaster); }
+.core { background: var(--pink); }
+
+.shape-study .c0 { fill: var(--red); }
+.shape-study .c1 { fill: var(--plaster); }
+.shape-study .c2 { fill: var(--black); }
+.shape-beer .c0 { fill: var(--pink); }
+.shape-beer .c1 { fill: var(--ochre); }
+.shape-beer .c2 { fill: var(--red); }
+.shape-music .c0 { fill: var(--plaster); }
+.shape-music .c1 { fill: var(--black); }
+.shape-homelab .c0 { fill: var(--ochre); }
+.shape-homelab .c1 { fill: var(--brown); }
+.shape-homelab .c2 { fill: var(--plaster); }
+.shape-atelier .c0 { fill: var(--red); }
+.shape-atelier .c1 { fill: var(--black); }
+.shape-atelier .c2 { fill: var(--pink); }
+
+/* Stacked: small screens, short screens, no JS */
+.plane {
+  padding: 1.5rem;
+  overflow: clip; /* not hidden: a #link must not scroll inside a plane */
 }
-.flow figcaption {
-  margin-bottom: 1rem;
-  font-family: var(--font-head);
-  font-size: 1.25rem;
-}
-.flow > ol {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.flow > ol > li {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 0.6rem;
-  padding: 1rem;
-  border: var(--rule-frame) solid var(--ink);
-  box-shadow:
-    inset 0 0 0 3px var(--paper),
-    inset 0 0 0 4px var(--ink);
-  font-size: 1rem;
-  line-height: 1.45;
-}
-.flow > ol > li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 1.5rem;
-  top: 100%;
-  width: 0.9rem;
-  height: 2.25rem;
-  background: var(--ink);
-  clip-path: polygon(30% 0, 70% 0, 70% 55%, 100% 55%, 50% 100%, 0 55%, 30% 55%);
-}
-.flow-label {
-  font-size: 0.95rem;
-  color: var(--signal);
-  font-weight: 600;
-}
-.flow-title {
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-.flow p {
-  margin: 0;
-}
-.flow code {
+h1 span {
   display: block;
-  padding: 0.4rem 0.6rem;
-  background: var(--ink);
-  color: var(--paper);
-  font-family: var(--font-code);
-  font-size: 0.85rem;
-  overflow-wrap: anywhere;
 }
-.flow-note {
-  color: var(--ink-soft);
-}
-.flow ul {
+h1 { font-size: 25vw; }
+h2 { font-size: 17vw; }
+.room {
   display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 2rem;
+  margin-top: 2rem;
 }
-.flow ul li {
-  padding-block: 0.4rem;
-  border-top: 1px solid var(--hair);
-}
-@media (min-width: 56rem) {
-  .flow > ol {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .flow > ol > li:not(:last-child)::after {
-    left: 100%;
-    top: 1.5rem;
-    width: 2.25rem;
-    height: 0.9rem;
-    clip-path: polygon(0 30%, 55% 30%, 55% 0, 100% 50%, 55% 100%, 55% 70%, 0 70%);
-  }
-}
+.name .room { font-size: 1.5rem; line-height: 1.25; }
+.house:not([data-open]) .art { display: none; }
+.house:not([data-open]) .shape { width: calc(100% + 3rem); margin: 0 -1.5rem 1.25rem; }
+.house:not([data-open]) .study .shape { width: 100%; margin: 0; }
+.flow { position: relative; height: 70vh; margin: 2rem -1.5rem -1.5rem; background: var(--red); }
+.flow :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.flow img { mix-blend-mode: multiply; }
+.flow.live img, .flow [hidden] { display: none; }
+.flow figcaption { display: flex; flex-wrap: wrap; gap: 0 0.75em; position: absolute; inset: auto 0 0; padding: 0.75rem 1rem; background: var(--black); color: var(--plaster); font-size: 0.9em; line-height: 1.3; }
+.flow figcaption button { font-weight: 600; text-decoration: underline 2px; text-underline-offset: 0.2em; }
+.wheel { transform: rotate(var(--roll, 0rad)); transform-origin: 50px 50px; }
 
-/* Education: a ruled list, the school in the slab. */
-.education {
-  padding-bottom: clamp(1.5rem, 4vw, 3rem);
-}
-.education ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 2px solid var(--ink);
-}
-.education li {
-  display: grid;
-  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr) 12rem;
-  gap: 0.15rem 1.5rem;
-  padding-block: 0.9rem;
-  border-bottom: 1px solid var(--hair);
-}
-.edu-org {
-  font-family: var(--font-head);
-  font-size: 1.1rem;
-  line-height: 1.3;
-}
-.edu-dates {
-  font-weight: 600;
-  text-align: right;
-}
-.edu-point {
-  grid-column: 2;
-  color: var(--ink-soft);
-}
-@media (max-width: 48rem) {
-  .education li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .edu-dates {
-    text-align: left;
-  }
-  .edu-point {
-    grid-column: 1;
-  }
-}
+/* Piano: white keys share the width, black keys sit on their joints */
+.piano { position: relative; display: flex; height: 45vw; margin: 0 -1.5rem 1.25rem; touch-action: none; }
+.piano .white { flex: 1; background: var(--plaster); border-right: 1px solid var(--black); }
+.piano .black { position: absolute; z-index: 1; top: 0; width: 8.6%; height: 62%; background: var(--black); }
+.piano .k1 { left: 9.98%; } .piano .k3 { left: 24.27%; } .piano .k6 { left: 52.84%; } .piano .k8 { left: 67.13%; } .piano .k10 { left: 81.41%; }
+.piano .down { background: var(--red); }
+.piano button:focus-visible { outline: 3px solid var(--ochre); outline-offset: -3px; }
+.reboot { display: block; width: 100%; }
+.reboot .down { animation: reboot 0.9s steps(6); transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes reboot { from { transform: scaleY(0); } }
 
-/* Marquee: logos only, ink on paper, between two heavy rules. */
-.marquee {
-  margin-block: clamp(2rem, 5vw, 4rem);
-  border-block: var(--rule-bar) solid var(--ink);
-  overflow: clip;
-}
-.marquee:focus-within {
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.marquee-row {
-  display: flex;
-}
-.marquee-track {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: space-around;
-  min-width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  animation: marquee-slide 45s linear infinite;
-}
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-.marquee-track a {
-  display: block;
-  padding: 1.25rem clamp(1rem, 2.2vw, 1.75rem);
-  color: var(--ink);
-}
-.marquee-track a:hover {
-  color: var(--signal);
-}
-.marquee-track svg,
-.marquee-track img {
-  display: block;
-  width: 2rem;
-  height: 2rem;
-  fill: currentColor;
-  /* flatten the raster logos to ink */
-  filter: brightness(0);
-}
-.marquee-track svg {
-  filter: none;
-}
-@keyframes marquee-slide {
-  to {
-    transform: translateX(-100%);
-  }
-}
+.lost { min-height: 100vh; padding: 1.5rem; background: var(--red); color: #fff; font-size: 1.5rem; }
+.lost h1 { font-size: 15vw; margin-bottom: 2rem; }
+.core nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-weight: 500; }
 
-/* Beer: the word set huge, then Untappd and the brew. */
-.beer {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1rem clamp(2rem, 6vw, 5rem);
-  align-items: end;
-  padding-block: clamp(2rem, 6vw, 5rem) 0;
-}
-.beer-title {
-  margin: 0;
-  font-family: var(--font-poster);
-  font-size: clamp(6rem, 22vw, 18rem);
-  font-weight: 400;
-  line-height: 0.8;
-  text-transform: uppercase;
-  color: var(--signal);
-  overflow-wrap: break-word;
-  min-width: 0;
-}
-.beer-text p {
-  max-width: 28rem;
-  margin: 0 0 1rem;
-  font-size: 1.25rem;
-}
-.beer-now {
-  display: inline-block;
-  padding: 0.5rem 0.8rem;
-  border: var(--rule-frame) solid var(--ink);
-  box-shadow:
-    inset 0 0 0 3px var(--paper),
-    inset 0 0 0 4px var(--ink);
-  font-weight: 600;
-}
-@media (max-width: 48rem) {
-  .beer {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* The beer section's two ways in: big ruled rows, like the works. */
-.beer-links {
-  grid-column: 1 / -1;
-  margin: clamp(1rem, 3vw, 2rem) 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: var(--rule-frame) solid var(--ink);
-}
-.beer-links li {
-  border-bottom: var(--rule-frame) solid var(--ink);
-}
-.beer-links a {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 2rem;
-  padding-block: clamp(0.75rem, 2vw, 1.5rem);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.beer-links a:hover {
-  color: var(--signal);
-}
-.beer-links a:active {
-  translate: 0 1px;
-}
-.beer-link-title {
-  font-family: var(--font-poster);
-  font-size: clamp(2.25rem, 6vw, 5.5rem);
-  line-height: 0.95;
-  text-transform: uppercase;
-  overflow-wrap: break-word;
-  min-width: 0;
-}
-.beer-link-meta {
-  color: var(--ink-2);
-  font-size: 1.1rem;
-}
-.beer {
-  padding-bottom: clamp(3rem, 6vw, 5rem);
-}
-.bar nav a[aria-current="page"] {
-  color: var(--signal);
-}
-.subpage {
-  padding-bottom: clamp(3rem, 6vw, 5rem);
-}
-
-/* Scroll feel (layers.ts): the hero holds while the experience slides over it, then each
-   section's content arrives a little late and settles. Nothing else holds. */
-@media screen {
-  .layered main > .hero {
-    position: sticky;
-    top: 0;
-  }
-  .layered main > .hero > * {
-    translate: 0 calc(var(--cover, 0) * -4vh);
-    opacity: calc(1 - var(--cover, 0) * 0.35);
-  }
-  .layered main > section:not(.hero) {
-    position: relative;
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.05 0 0 0 0.55 -0.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") fixed,
-      var(--paper);
-  }
-  .layered main > .hero + section {
-    box-shadow: 0 -12px 28px -20px var(--shadow-layer);
-  }
-  .layered main > section:not(.hero, .marquee) > :not(.reveal),
-  .layered main > section:not(.hero, .marquee)::before {
-    translate: 0 calc((1 - var(--enter, 1)) * 6vh);
-  }
-}
-
-/* The brew: figures set big, the recipe as a ruled list, the steps on a line. */
-.figures {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: 1.5rem;
-  margin: 0 0 clamp(2rem, 4vw, 3rem);
-  padding: 0;
-  list-style: none;
-}
-.figures li {
-  display: grid;
-  gap: 0.25rem;
-  padding-top: 0.6rem;
-  border-top: var(--rule-frame) solid var(--ink);
-}
-.figures .num {
-  font-size: clamp(3rem, 6vw, 5rem);
-  line-height: 0.9;
-}
-.figures li > span:last-child {
-  color: var(--ink-soft);
-}
-.brew-ingredients {
-  max-width: 52rem;
-  font-size: 1.1rem;
-}
-.brew-ingredients div {
-  grid-template-columns: 9rem minmax(0, 1fr);
-}
-.brew-steps-title {
-  margin: clamp(2.5rem, 5vw, 4rem) 0 1rem;
-  font-family: var(--font-head);
-  font-size: 1.25rem;
-  font-weight: 400;
-  text-transform: uppercase;
-}
-.track {
-  display: block;
-  width: 100%;
-  height: 1.25rem;
-  fill: var(--ink);
-}
-.track .tick {
-  fill: var(--signal);
-}
-.steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin: 1rem 0 0;
-  padding: 0 0 clamp(3rem, 6vw, 5rem);
-  list-style: none;
-}
-.steps .num {
-  display: block;
-  color: var(--signal);
-  font-size: clamp(2.5rem, 4vw, 3.5rem);
-  line-height: 0.9;
-}
-.steps h4 {
-  margin: 0.4rem 0 0.25rem;
-  font-family: var(--font-head);
-  font-size: 1.05rem;
-  font-weight: 400;
-  text-transform: uppercase;
-}
-.steps p {
-  margin: 0;
-}
-@media (max-width: 48rem) {
-  .track {
-    display: none;
-  }
-  .steps {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .steps li {
-    display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr);
-    column-gap: 1rem;
-  }
-  .steps .num {
-    grid-row: span 2;
-  }
-}
-
-@media (max-width: 40rem) {
-  .materials div,
-  .brew-ingredients div {
-    grid-template-columns: 6rem minmax(0, 1fr);
-  }
-}
-
-/* Footer: a heavy rule, the links, the name. */
-.foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-block: 1.25rem 3rem;
-  border-top: var(--rule-bar) solid var(--ink);
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-.foot nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-}
-.foot p {
-  margin: 0;
-  font-family: var(--font-head);
-  text-transform: uppercase;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .work-track,
-  .work-info,
-  .work-view,
-  .reveal-pane,
-  .reveal img,
-  .bar .cv,
-  .beer-links a {
-    transition: none;
-    animation: none !important;
-  }
-  .marquee-track {
-    animation: none;
-  }
-  .marquee-row {
-    flex-wrap: wrap;
-  }
-  .marquee-track[aria-hidden="true"] {
-    display: none;
-  }
-  .marquee-track {
-    flex-wrap: wrap;
-    min-width: 0;
-  }
+@media (min-width: 40rem) {
+  .house:not([data-open]) .side .room { grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; }
+  .house:not([data-open]) .side .shape { width: 100%; margin: 0 0 1.25rem; }
+  .house:not([data-open]) .study .shape { width: 50vw; margin-left: auto; }
+  .house:not([data-open]) p { max-width: 60ch; }
+  .house:not([data-open]) .piano { height: 100%; max-height: 20rem; margin: 0 0 1.25rem; }
 }
 
 @media print {
-  body {
-    background: none;
-    font-size: 11pt;
-  }
-  .marquee,
-  .skip,
-  .js .reveal,
-  .bar nav {
-    display: none;
-  }
-  .work {
-    break-inside: avoid;
-  }
-  .hero-name {
-    font-size: 5rem;
-  }
-  .hero-lines {
-    font-size: 3rem;
-  }
+  .house { print-color-adjust: exact; }
+}
+
+/* The house */
+/* A finger drags the walls; the page itself has nothing to scroll */
+.house[data-open], .house[data-open] * { touch-action: pinch-zoom; }
+.house[data-open] {
+  display: grid;
+  font-size: clamp(0.9rem, min(1.3vw, 2.05vh), 1.375rem);
+  width: 100vw;
+  height: 100vh;
+}
+
+[data-open][data-grab="x"] * { cursor: ew-resize; }
+[data-open][data-grab="y"] * { cursor: ns-resize; }
+[data-open][data-grab="xy"] * { cursor: move; }
+[data-open] :is(h1, h2) { user-select: none; }
+
+[data-open] .plane {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  container-type: size;
+}
+[data-open] .plane:not(.open, .core) { cursor: pointer; }
+[data-open] .name { grid-area: 1 / 1 / 2 / 3; }
+[data-open] .work { grid-area: 1 / 3 / 3 / 4; }
+[data-open] .study { grid-area: 2 / 1 / 4 / 2; }
+[data-open] .side { grid-area: 3 / 2 / 4 / 4; }
+[data-open] .core { grid-area: 2 / 2 / 3 / 3; }
+
+[data-open] :is(h1, h2) { position: absolute; z-index: 1; }
+[data-open] h1 { top: min(1.4rem, 4cqh); left: 1.75rem; font-size: min(28.5cqw, 53cqh); }
+[data-open] :is(.work, .study) h2 {
+  top: 1.75rem;
+  left: 1.25rem;
+  writing-mode: vertical-rl;
+}
+/* The leg of the p ends exactly on the wall, in the colour of the room next door, and melts into it */
+[data-open] .work h2 { left: 0.13em; font-size: min(46cqw, 18.5cqh); }
+[data-open] .study h2 { font-size: min(50cqw, 20cqh, 10rem); }
+[data-open] .side h2 { top: 1.1rem; left: 1.75rem; font-size: min(15cqw, 62cqh, 8rem, 14vh); line-height: 1; }
+
+/* Rooms: laid out at their open size, so text never reflows while the partitions move */
+[data-open] .room {
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s, visibility 0s 0.12s;
+}
+[data-open] .open .room {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s 0.35s, visibility 0s 0.35s;
+}
+[data-open] .name .room { left: calc(3.5rem + min(39vw, 60vh)); top: 1.9rem; width: 29vw; font-size: clamp(1.125rem, 1.6vw, 1.9rem); text-wrap: pretty; }
+[data-open] .work .room {
+  left: calc(3.5rem + 15vh);
+  top: 0;
+  width: calc(71vw - 3.5rem - 15vh - 23vw);
+  height: 80vh;
+  grid-template-rows: auto auto auto;
+  align-content: space-between;
+  gap: 1rem 2.5rem;
+  padding: 2rem 0;
+}
+[data-open] .study .room {
+  left: 14rem;
+  top: 0;
+  width: calc(66vw - 14rem);
+  height: 77.5vh;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 2.5rem;
+  padding: 2rem 2rem 0 0;
+}
+[data-open] .study .room .shape { position: absolute; right: -5vw; bottom: -14vh; height: 62vh; }
+[data-open] .side .room {
+  left: 0;
+  bottom: 0;
+  width: 87vw;
+  height: calc(69.4vh - 1.4rem - min(8rem, 14vh));
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+[data-open] .side article { padding: 0 0.75rem 0 0; }
+[data-open] .side article > :is(h3, p) { margin-left: 1.75rem; }
+[data-open] .piano { height: 18.5vh; margin: 0 1rem 0.8rem 1.75rem; }
+[data-open] .reboot .shape { margin: 0 !important; }
+[data-open] .reboot { width: auto; margin: 0 0 0.8rem 1.75rem; }
+[data-open] .side article .shape { height: 18.5vh; margin: 0 0 0.8rem 1.75rem; }
+
+/* What a closed plane shows */
+[data-open] .art { position: absolute; transition: opacity 0.3s 0.3s; }
+[data-open] .open .art { opacity: 0; transition: opacity 0.1s; }
+[data-open] .flow { position: absolute; margin: 0; inset: 0 0 0 auto; width: min(100cqw - 1.75rem - 25cqh, 100cqw - 6.5rem, 21vw); height: auto; }
+[data-open] .plane:not(.open) figcaption { display: none; }
+[data-open] .study .art svg { width: 78cqmin; }
+[data-open] .study .art { right: -18cqmin; bottom: -18cqmin; }
+[data-open] .side .art { display: flex; right: 0; bottom: 0; height: 100%; }
+[data-open] .side .art svg { height: min(100cqh, 15cqw); align-self: flex-end; }
+
+[data-open] .core nav {
+  position: absolute;
+  inset: 0;
+  align-content: center;
+  padding: 1rem 1.75rem;
+  gap: 0.35rem 1.5rem;
+  font-size: 1.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .house * { transition: none !important; animation: none !important; }
 }

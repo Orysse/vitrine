@@ -1,0 +1,64 @@
+---
+// Flat compositions, one per subject. Decorative: always inside or beside real text.
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const wedge = (from: number, to: number, r: number) => {
+  const p = (a: number) => `${50 + r * Math.sin(a)} ${50 - r * Math.cos(a)}`;
+  return `M50 50L${p(from)}A${r} ${r} 0 0 1 ${p(to)}Z`;
+};
+---
+
+<svg class={`shape shape-${id}`} viewBox="0 0 100 100" aria-hidden="true">
+  {
+    id === "study" && (
+      <g class="wheel">
+        <circle class="c0" cx="50" cy="50" r="50" />
+        <path class="c1" d={wedge(((25 / 60) * 2 * Math.PI), ((31 / 60) * 2 * Math.PI), 50)} />
+        <circle class="c2" cx="50" cy="50" r="13" />
+      </g>
+    )
+  }
+  {
+    id === "beer" && (
+      <>
+        <rect class="c0" width="100" height="100" />
+        <g class="wheel">
+        <circle class="c1" cx="50" cy="50" r="46" />
+        {Array.from({ length: 9 }, (_, i) => (
+          <path class="c2" d={wedge((i * 2 * Math.PI) / 9 + 0.06, ((i + 1) * 2 * Math.PI) / 9 - 0.06, 40)} />
+        ))}
+        </g>
+      </>
+    )
+  }
+  {
+    id === "music" && (
+      <>
+        <rect class="c0" width="100" height="100" />
+        {[1, 2, 3, 4, 5, 6].map((i) => <rect class="c1" x={(i * 100) / 7 - 0.4} width="0.8" height="100" />)}
+        {[1, 2, 4, 5, 6].map((i) => <rect class="c1" x={(i * 100) / 7 - 4.3} width="8.6" height="62" />)}
+      </>
+    )
+  }
+  {
+    id === "homelab" && (
+      <>
+        <rect class="c0" width="100" height="100" />
+        {Array.from({ length: 9 }, (_, i) => (
+          <rect class={i === 4 ? "c2" : "c1"} x={8 + (i % 3) * 30} y={8 + Math.floor(i / 3) * 30} width="24" height="24" />
+        ))}
+      </>
+    )
+  }
+  {
+    id === "atelier" && (
+      <>
+        <rect class="c0" width="100" height="100" />
+        <path class="c1" d="M0 100A50 50 0 0 1 50 50V100ZM50 50A50 50 0 0 1 100 0V50Z" />
+        <path class="c2" d="M0 0H50V50A50 50 0 0 1 0 0ZM50 50H100V100A50 50 0 0 1 50 50Z" />
+      </>
+    )
+  }
+</svg>

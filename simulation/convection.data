@@ -1,0 +1,83 @@
+# Rayleigh-Benard convection in a closed 1 x 2 box, for vitrine.abe.lc #
+# Free-fall units: g = beta = rho = Cp = 1, plates at +0.5 and -0.5, height H = 2 #
+# Ra = g beta dT H^3 / (nu alpha) = 1e9, Pr = nu / alpha = 0.71 #
+# nu = sqrt(Pr H^3 / Ra) = 7.5366e-5, alpha = nu / Pr = 1.0615e-4 #
+dimension 2
+Pb_thermohydraulique pb
+Domaine dom
+
+Scatter DOM.Zones dom
+
+VDF dis
+
+Runge_Kutta_ordre_3 sch
+Read sch
+{
+    tinit 0
+    tmax 45.
+    tcpumax 3.8
+    dt_min 1e-6
+    dt_max 1.9e-3
+    dt_impr 1.
+    dt_sauv 1000.
+    seuil_statio 0.
+    facsec 0.9
+}
+
+Associate pb dom
+Associate pb sch
+Discretize pb dis
+
+Read pb
+{
+    fluide_incompressible
+    {
+        gravite  Champ_Uniforme 2 0. -1.
+        mu       Champ_Uniforme 1 7.5366e-5
+        rho      Champ_Uniforme 1 1.
+        lambda   Champ_Uniforme 1 1.0615e-4
+        Cp       Champ_Uniforme 1 1.
+        beta_th  Champ_Uniforme 1 1.
+    }
+
+    Navier_Stokes_standard
+    {
+        solveur_pression petsc cholesky { }
+        convection { quick }
+        diffusion { }
+        sources { boussinesq_temperature { T0 0. } }
+        initial_conditions { vitesse Champ_Uniforme 2 0. 0. }
+        boundary_conditions
+        {
+            up    paroi_fixe
+            down  paroi_fixe
+            left  paroi_fixe
+            right paroi_fixe
+        }
+    }
+
+    Convection_Diffusion_Temperature
+    {
+        convection { quick }
+        diffusion { }
+        initial_conditions { temperature champ_fonc_xyz dom 1 0.01*sin(17.*x+1.)*sin(9.*y)+0.01*sin(41.*x+2.)*sin(23.*y+1.)+0.01*sin(5.*x)*sin(31.*y+2.) }
+        boundary_conditions
+        {
+            down  paroi_temperature_imposee Champ_Front_Uniforme 1  0.5
+            up    paroi_temperature_imposee Champ_Front_Uniforme 1 -0.5
+            left  paroi_adiabatique
+            right paroi_adiabatique
+        }
+    }
+
+    Post_processing
+    {
+        format lata
+        fields dt_post 0.025
+        {
+            temperature elem
+        }
+    }
+}
+Solve pb
+End

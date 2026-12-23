@@ -1,23 +1,90 @@
 ---
-import Hero from "../components/Hero.astro";
-import Works from "../components/Works.astro";
-import Education from "../components/Education.astro";
-import Marquee from "../components/Marquee.astro";
-import Beer from "../components/Beer.astro";
-import Footer from "../components/Footer.astro";
-import type { Lang } from "../i18n";
+import Base from "../layouts/Base.astro";
+import Contact from "../components/Contact.astro";
+import Piano from "../components/Piano.astro";
+import Shape from "../components/Shape.astro";
+import { intro, sections } from "../content";
+import { formatRange } from "../dates";
+import { t, type Lang } from "../i18n";
+import { profile } from "../profile";
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const planes: Record<string, string> = { experience: "work", etudes: "study", "a-cote": "side" };
+const [first, last] = profile.name.split(" ");
 ---
 
-<main id="main">
-  <Hero lang={lang} />
-  <Works lang={lang} />
-  <Education lang={lang} />
-  <Marquee lang={lang} />
-  <Beer lang={lang} />
-</main>
-<Footer lang={lang} />
+<Base lang={lang} title={t(lang, "site.title")}>
+  <main class="house">
+    <section class="plane name" data-plane="name">
+      <h1><button disabled><span>{first}</span> <span>{last}</span></button></h1>
+      <div class="room"><p>{intro[lang]}</p></div>
+    </section>
+    {
+      sections.map((s) => {
+        const plane = planes[s.id];
+        return (
+          <section class={`plane ${plane}`} data-plane={plane} id={s.id}>
+            <h2>
+              <button disabled>{s.title[lang]}</button>
+            </h2>
+            {plane !== "work" && (
+              <div class="art" aria-hidden="true">
+                {plane === "side" ? s.entries.map((e) => <Shape id={e.id} />) : <Shape id={plane} />}
+              </div>
+            )}
+            <div class="room">
+              {s.entries.map((e) => (
+                <article id={e.id}>
+                  {plane === "side" &&
+                    (e.id === "music" ? (
+                      <Piano lang={lang} />
+                    ) : e.id === "homelab" ? (
+                      <button class="reboot" aria-label={t(lang, "homelab.reboot")}>
+                        <Shape id={e.id} />
+                      </button>
+                    ) : (
+                      <Shape id={e.id} />
+                    ))}
+                  <h3>{e.title[lang]}</h3>
+                  {e.start && <p class="dates">{formatRange(lang, e.start, e.end ?? null, t(lang, "today"))}</p>}
+                  <p>{e.text[lang]}</p>
+                  {e.links && (
+                    <p class="links">
+                      {e.links.map((l) => (
+                        <a href={l.url}>{l.label}</a>
+                      ))}
+                    </p>
+                  )}
+                </article>
+              ))}
+              {plane === "study" && <Shape id="study" />}
+            </div>
+            {plane === "work" && (
+              <figure class="flow">
+                <img src="/img/dc-ivry.jpg" width="480" height="640" alt="" />
+                <canvas hidden aria-hidden="true" />
+                <video hidden src="/convection.webm" width="480" height="960" preload="none" muted playsinline />
+                <figcaption hidden>
+                  <span>
+                    {t(lang, "flow.trust")} <a href={profile.links.simulation}>{t(lang, "flow.source")}</a>
+                  </span>
+                  <button data-pause={t(lang, "flow.pause")} data-play={t(lang, "flow.play")}>
+                    {t(lang, "flow.pause")}
+                  </button>
+                </figcaption>
+              </figure>
+            )}
+          </section>
+        );
+      })
+    }
+    <div class="plane core"><Contact lang={lang} /></div>
+  </main>
+  <script>
+    import "../scripts/house.ts";
+    import "../scripts/piano.ts";
+  </script>
+</Base>

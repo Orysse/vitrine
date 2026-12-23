@@ -1,0 +1,17 @@
+---
+import { path, t, type Lang } from "../i18n";
+import { profile } from "../profile";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const other: Lang = lang === "fr" ? "en" : "fr";
+---
+
+<nav aria-label={t(lang, "contact.label")}>
+  <a href={`mailto:${profile.email}`}>{t(lang, "contact.email")}</a>
+  <a href={profile.links.github}>GitHub</a>
+  <a href={profile.links.linkedin}>LinkedIn</a>
+  <a href={profile.cv[lang]}>{t(lang, "contact.cv")}</a>
+  <a href={path(other)} hreflang={other} lang={other}>{other === "fr" ? "Français" : "English"}</a>
+</nav>

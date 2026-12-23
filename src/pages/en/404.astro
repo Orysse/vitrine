@@ -3,9 +3,9 @@ import Base from "../../layouts/Base.astro";
 import { path, t } from "../../i18n";
 ---
 
-<Base lang="en" title={t("en", "notfound.title")} description={t("en", "site.description")}>
-  <main id="main">
+<Base lang="en" title={t("en", "notfound.title")}>
+  <main class="lost">
     <h1>{t("en", "notfound.title")}</h1>
-    <a href={path("en")}>{t("en", "notfound.back")}</a>
+    <p><a href={path("en")}>{t("en", "notfound.back")}</a></p>
   </main>
 </Base>

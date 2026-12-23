@@ -1,6 +1,8 @@
 import { test, expect } from "./fixtures";
 
 const table: [string[], string][] = [
+  [["/brassin/"], "/#beer"],
+  [["/en/brew/"], "/en/#beer"],
   [["/systemes/homelab/", "/homelab/", "/projets/homelab/", "/systemes/config/", "/projets/config/"], "/#homelab"],
   [["/systemes/", "/systemes/vitrine/", "/projets/", "/parcours/", "/etudes/", "/colophon/", "/303/", "/session/", "/cv/"], "/"],
   [

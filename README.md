@@ -1,37 +1,33 @@
 # vitrine
 
-[vitrine.abe.lc](https://vitrine.abe.lc): my CV, expanded into a single page. Who I am, what I
-have built, the technical choices behind it. French at `/`, English at `/en/`.
+[vitrine.abe.lc](https://vitrine.abe.lc): a small page about who I am. French at `/`, English at
+`/en/`.
 
 Static site built with [Astro](https://astro.build), packaged by Nix into an unprivileged nginx
-image and served from my homelab's k3s cluster. No client JS framework (one 600-byte module),
-no analytics.
+image and served from my homelab's k3s cluster. No JS framework, no analytics.
 
 ## Layout
 
 ```
 src/
-  content.config.ts       schemas: works, education, interests (every string in fr and en)
-  content/works.yaml      the five fiches: forge, cea, redpill, homelab, atelier
-  content/education.yaml  content/interests.yaml (the beer line, with its "now")
-  content/brews.yaml      the brew in progress, shown on /brassin/ and /en/brew/
-  profile.ts              name, links, CV paths, what I am looking for
-  i18n.ts                 UI strings, t(lang, key), path(lang)
-  dates.ts  tools.ts      date formatting; the 30 marquee logos
-  layouts/Base.astro      head, fonts, CSS, the one script
-  components/             Hero, Works, Work, Education, Marquee, Beer, Brew, Footer
+  content.ts              the page's text: intro and entries (every string in fr and en)
+  profile.ts              name, links, CV paths
+  i18n.ts  dates.ts       UI strings, date formatting
+  layouts/Base.astro      head and font
   views/Home.astro        the page for one language
-  pages/                  index (fr), en/index, 404, brassin/ and en/brew/
-  styles/                 tokens.css (palette, type), page.css
-  scripts/hash-open.ts    opens the fiche named by the URL hash; opens all of them to print
-public/                   CV PDFs, logos, placeholder photos, favicon
+  components/             Shape (the flat drawings), Piano, Contact
+  scripts/house.ts        the walls: springs, dragging, which room is open, the URL hash
+  scripts/fluid.ts        colours the TRUST film, in WebGL2
+  scripts/piano.ts        the strings (Karplus-Strong)
+  pages/                  index (fr), en/index, 404
+  styles/page.css         palette, type, layout
+simulation/               the TRUST case behind the film, and how to run it again
+public/                   CV PDFs, one photo, the TRUST film, favicon
 nginx.conf                image server config: CSP, /healthz, redirects from the old URLs
-tests/dist/               node:test on the built HTML
 tests/e2e/                Playwright, Firefox + Chromium, against the production nginx
 ```
 
-Content edits are in `src/content/` and `src/profile.ts`; the schemas reject a missing
-translation, a malformed date, or an impact figure that is not in its title, at build time.
+To change jobs, edit the entries in `src/content.ts`. A missing translation fails the build.
 
 ## Commands
 
@@ -52,27 +48,23 @@ nix flake check
 Nix only sees git-tracked files: `git add` new files before `nix run` or `nix build`.
 
 To update the CV, rebuild it in the CV repository and copy the two PDFs into `public/cv/`.
-The two photos on the Forge fiche are placeholders (`public/img/placeholder-*.svg`): replace
-them and set `placeholder: false` in `works.yaml`.
 
 ## Design
 
-"Broadside": the page reads like a printed bill. Newsprint paper (`--paper`) with a light grain,
-warm ink, one vermilion (`--signal`) for numbers and the open work. League Gothic for the poster
-type (the name, work names, impact titles), Bevan for section heads, Archivo Narrow for text, all
-self-hosted. Heavy 5px rules between sections, double-ruled frames around the homelab flow. Light
-mode only. The CSP allows nothing inline, so there is no `<style>`, no inline script and no
-`style=` anywhere.
+A Bauhaus house of sliding partitions. On a large screen the page is five flat planes in a pinwheel
+that always fill the window; opening a room moves the four walls, and type is sized in container
+units so it follows. Red, ochre, black, plaster, pink; Jost, self-hosted; titles in lower case.
+On a small screen, or without JS, the planes stack and everything is visible.
 
-Motion (`scripts/layers.ts`): the hero holds while the experience slides over it, then each
-section's content arrives a little late and settles. Reduced motion turns it off; without JS the
-page scrolls flat.
+The walls are damped springs and can be grabbed and thrown: the house settles in the layout nearest
+to where the throw would land, and the disc and the orange roll with them. The convection in the
+experience room was computed with TRUST (`simulation/`); the site replays its temperature field
+(`public/convection.webm`) in five flat colours. Without WebGL2 the photograph stays. The piano has
+no samples. Reduced motion stops the springs and shows a still of the film, which also has a pause button.
 
-## Beer
-
-The home page's beer section links to Untappd (`profile.links.untappd`), where the beers are
-rated, and to the brew page: `/brassin/` and `/en/brew/`, built from `content/brews.yaml` (the first
-entry is shown). To change the brew, edit that file and tag a release.
+The CSP allows nothing inline: no `<style>`, no inline script, no `style=` in the HTML. Scripts set
+styles through the CSSOM, which the CSP allows. The browsers of the e2e suite have no WebGL, so the
+film itself is not covered there.
 
 ## Delivery
 

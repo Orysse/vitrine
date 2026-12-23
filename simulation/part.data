@@ -1,0 +1,31 @@
+# Rayleigh-Benard convection in a closed 1 x 2 box, for vitrine.abe.lc #
+# Free-fall units: g = beta = rho = Cp = 1, plates at +0.5 and -0.5, height H = 2 #
+# Ra = g beta dT H^3 / (nu alpha) = 1e9, Pr = nu / alpha = 0.71 #
+# nu = sqrt(Pr H^3 / Ra) = 7.5366e-5, alpha = nu / Pr = 1.0615e-4 #
+dimension 2
+Pb_thermohydraulique pb
+Domaine dom
+
+Mailler dom
+{
+    Pave box
+    {
+        Origine 0. 0.
+        Nombre_de_Noeuds 481 961
+        Longueurs 1. 2.
+    }
+    {
+        Bord left  X = 0. 0. <= Y <= 2.
+        Bord right X = 1. 0. <= Y <= 2.
+        Bord down  Y = 0. 0. <= X <= 1.
+        Bord up    Y = 2. 0. <= X <= 1.
+    }
+}
+
+Partition dom
+{
+    Partition_tool tranche { tranches 2 3 }
+    larg_joint 2
+    zones_name DOM
+}
+End
