@@ -2,6 +2,16 @@
 
 One entry per tag. Each tag publishes `ghcr.io/orysse/vitrine:X.Y.Z`.
 
+## 3.1.0 (2026-12-23)
+
+- Phones held upright get the house too: one screen, rooms open by touch, and the four shapes pick an entry.
+- The contact links wrap in columns, never leaving one alone on a second row.
+- The disc no longer vanishes when a room opens, and it spins with the same inertia every time.
+- With the side room open, the convection fills the red panel and the four shapes use the free height.
+- The simulation no longer moves or changes size: a red panel slides over it.
+- The experience room shows the whole box, plate to plate; on a phone a button uncovers it.
+- RedPill: OVHcloud hosts the Kubernetes cluster, it was not the employer. English wording corrected.
+
 ## 3.0.2 (2026-12-23)
 
 - Factual descriptions again; the homelab entry no longer says the cluster is described in Nix.

@@ -30,7 +30,7 @@ export const sections: { id: string; title: L10n; entries: Entry[] }[] = [
         start: "2026-02",
         text: {
           fr: "L’équipe infra de l’école, qui développe et héberge les outils pédagogiques. J’y travaille à temps partiel, sur les images NixOS des salles machines, l’intranet et le support aux enseignants et aux élèves.",
-          en: "The school’s infrastructure team, which develops and hosts the teaching tools. I work there part-time, on the NixOS images for the machine rooms, the intranet, and support for teachers and students.",
+          en: "The school’s infrastructure team, which develops and hosts the teaching tools. I work there part-time, on the NixOS images for the computer labs, the intranet, and support for teachers and students.",
         },
       },
       {
@@ -40,7 +40,7 @@ export const sections: { id: string; title: L10n; entries: Entry[] }[] = [
         end: "2026-01",
         text: {
           fr: "Pendant mon stage, j’ai refait l’intégration continue de TRUST, une plateforme de simulation thermohydraulique. Un script lancé la nuit sur des PC de chercheurs est devenu un pipeline GitLab CI.",
-          en: "During my internship I rebuilt the continuous integration of TRUST, a thermohydraulics simulation platform. A script run at night on researchers’ PCs became a GitLab CI pipeline.",
+          en: "During my internship I rebuilt the continuous integration of TRUST, a thermal-hydraulics simulation platform. A script run at night on researchers’ PCs became a GitLab CI pipeline.",
         },
       },
       {
@@ -49,8 +49,8 @@ export const sections: { id: string; title: L10n; entries: Entry[] }[] = [
         start: "2024-07",
         end: "2024-08",
         text: {
-          fr: "Un stage de deux mois, pendant lequel j’ai participé à la migration d’une infrastructure vers Kubernetes, chez OVHcloud.",
-          en: "A two-month internship, during which I took part in moving an infrastructure to Kubernetes, at OVHcloud.",
+          fr: "Un stage de deux mois, pendant lequel j’ai participé à la migration d’une infrastructure vers un cluster Kubernetes hébergé chez OVHcloud.",
+          en: "A two-month internship, during which I helped migrate an infrastructure to a Kubernetes cluster hosted on OVHcloud.",
         },
       },
     ],
@@ -107,7 +107,7 @@ export const sections: { id: string; title: L10n; entries: Entry[] }[] = [
         title: same("Homelab"),
         text: {
           fr: "Des machines NixOS et un cluster Kubernetes, dont la configuration est publique. Ce site tourne dessus.",
-          en: "NixOS machines and a Kubernetes cluster, with their configuration public. This site runs on it.",
+          en: "NixOS machines and a Kubernetes cluster, with a public configuration. This site runs on it.",
         },
         links: [
           { label: "homelab-nix", url: profile.links.homelabNix },
@@ -121,7 +121,7 @@ export const sections: { id: string; title: L10n; entries: Entry[] }[] = [
         start: "2024",
         text: {
           fr: "Je suis vice-trésorier et tech lead de cette association étudiante, et je m’occupe de ses serveurs.",
-          en: "I am vice-treasurer and tech lead of this student association, and I look after its servers.",
+          en: "I am deputy treasurer and tech lead of this student association, and I look after its servers.",
         },
       },
     ],

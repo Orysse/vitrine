@@ -54,10 +54,12 @@ To update the CV, rebuild it in the CV repository and copy the two PDFs into `pu
 A Bauhaus house of sliding partitions. On a large screen the page is five flat planes in a pinwheel
 that always fill the window; opening a room moves the four walls, and type is sized in container
 units so it follows. Red, ochre, black, plaster, pink; Jost, self-hosted; titles in lower case.
-On a small screen, or without JS, the planes stack and everything is visible.
+A phone or tablet held upright gets the same house on another plan, one screen high, where the shapes
+of the side room pick its entries. On other small screens, or without JS, the planes stack and
+everything is visible.
 
 The walls are damped springs and can be grabbed and thrown: the house settles in the layout nearest
-to where the throw would land, and the disc and the orange roll with them. The convection in the
+to where the throw would land, and the disc and the orange spin on their own inertia. The convection in the
 experience room was computed with TRUST (`simulation/`); the site replays its temperature field
 (`public/convection.webm`) in five flat colours. Without WebGL2 the photograph stays. The piano has
 no samples. Reduced motion stops the springs and shows a still of the film, which also has a pause button.

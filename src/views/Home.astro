@@ -32,7 +32,9 @@ const [first, last] = profile.name.split(" ");
             </h2>
             {plane !== "work" && (
               <div class="art" aria-hidden="true">
-                {plane === "side" ? s.entries.map((e) => <Shape id={e.id} />) : <Shape id={plane} />}
+                {plane === "side" ? s.entries.map((e) => (
+                  <button tabindex="-1" data-entry={e.id} aria-label={e.title[lang]}><Shape id={e.id} /></button>
+                )) : <Shape id={plane} />}
               </div>
             )}
             <div class="room">
@@ -73,6 +75,9 @@ const [first, last] = profile.name.split(" ");
                   </span>
                   <button data-pause={t(lang, "flow.pause")} data-play={t(lang, "flow.play")}>
                     {t(lang, "flow.pause")}
+                  </button>
+                  <button class="more" aria-pressed="false" data-more={t(lang, "flow.more")} data-less={t(lang, "flow.less")}>
+                    {t(lang, "flow.more")}
                   </button>
                 </figcaption>
               </figure>

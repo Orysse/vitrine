@@ -60,6 +60,7 @@ h3 {
 }
 article p:not(.dates) {
   margin-top: 0.35rem;
+  text-wrap: pretty;
 }
 .links {
   display: flex;
@@ -116,6 +117,8 @@ h2 { font-size: 17vw; }
 .flow img { mix-blend-mode: multiply; }
 .flow.live img, .flow [hidden] { display: none; }
 .flow figcaption { display: flex; flex-wrap: wrap; gap: 0 0.75em; position: absolute; inset: auto 0 0; padding: 0.75rem 1rem; background: var(--black); color: var(--plaster); font-size: 0.9em; line-height: 1.3; }
+.flow figcaption .more { display: none; }
+.flow figcaption a { white-space: nowrap; }
 .flow figcaption button { font-weight: 600; text-decoration: underline 2px; text-underline-offset: 0.2em; }
 .wheel { transform: rotate(var(--roll, 0rad)); transform-origin: 50px 50px; }
 
@@ -132,7 +135,12 @@ h2 { font-size: 17vw; }
 
 .lost { min-height: 100vh; padding: 1.5rem; background: var(--red); color: #fff; font-size: 1.5rem; }
 .lost h1 { font-size: 15vw; margin-bottom: 2rem; }
-.core nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-weight: 500; }
+/* Five links: one row, three and two in columns, or one column. Never a lone one on a second row. */
+.core nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0.5rem 1.25rem; font-weight: 500; }
+.core a { justify-self: start; white-space: nowrap; }
+@media (min-width: 36rem) {
+  .core nav { grid-template-columns: repeat(5, auto); }
+}
 
 @media (min-width: 40rem) {
   .house:not([data-open]) .side .room { grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; }
@@ -169,23 +177,6 @@ h2 { font-size: 17vw; }
   container-type: size;
 }
 [data-open] .plane:not(.open, .core) { cursor: pointer; }
-[data-open] .name { grid-area: 1 / 1 / 2 / 3; }
-[data-open] .work { grid-area: 1 / 3 / 3 / 4; }
-[data-open] .study { grid-area: 2 / 1 / 4 / 2; }
-[data-open] .side { grid-area: 3 / 2 / 4 / 4; }
-[data-open] .core { grid-area: 2 / 2 / 3 / 3; }
-
-[data-open] :is(h1, h2) { position: absolute; z-index: 1; }
-[data-open] h1 { top: min(1.4rem, 4cqh); left: 1.75rem; font-size: min(28.5cqw, 53cqh); }
-[data-open] :is(.work, .study) h2 {
-  top: 1.75rem;
-  left: 1.25rem;
-  writing-mode: vertical-rl;
-}
-/* The leg of the p ends exactly on the wall, in the colour of the room next door, and melts into it */
-[data-open] .work h2 { left: 0.13em; font-size: min(46cqw, 18.5cqh); }
-[data-open] .study h2 { font-size: min(50cqw, 20cqh, 10rem); }
-[data-open] .side h2 { top: 1.1rem; left: 1.75rem; font-size: min(15cqw, 62cqh, 8rem, 14vh); line-height: 1; }
 
 /* Rooms: laid out at their open size, so text never reflows while the partitions move */
 [data-open] .room {
@@ -200,60 +191,207 @@ h2 { font-size: 17vw; }
   visibility: visible;
   transition: opacity 0.3s 0.35s, visibility 0s 0.35s;
 }
-[data-open] .name .room { left: calc(3.5rem + min(39vw, 60vh)); top: 1.9rem; width: 29vw; font-size: clamp(1.125rem, 1.6vw, 1.9rem); text-wrap: pretty; }
-[data-open] .work .room {
-  left: calc(3.5rem + 15vh);
-  top: 0;
-  width: calc(71vw - 3.5rem - 15vh - 23vw);
-  height: 80vh;
-  grid-template-rows: auto auto auto;
-  align-content: space-between;
-  gap: 1rem 2.5rem;
-  padding: 2rem 0;
-}
-[data-open] .study .room {
-  left: 14rem;
-  top: 0;
-  width: calc(66vw - 14rem);
-  height: 77.5vh;
-  grid-template-columns: 1fr 1fr;
-  align-content: start;
-  gap: 2.5rem;
-  padding: 2rem 2rem 0 0;
-}
-[data-open] .study .room .shape { position: absolute; right: -5vw; bottom: -14vh; height: 62vh; }
-[data-open] .side .room {
-  left: 0;
-  bottom: 0;
-  width: 87vw;
-  height: calc(69.4vh - 1.4rem - min(8rem, 14vh));
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-}
-[data-open] .side article { padding: 0 0.75rem 0 0; }
-[data-open] .side article > :is(h3, p) { margin-left: 1.75rem; }
-[data-open] .piano { height: 18.5vh; margin: 0 1rem 0.8rem 1.75rem; }
-[data-open] .reboot .shape { margin: 0 !important; }
-[data-open] .reboot { width: auto; margin: 0 0 0.8rem 1.75rem; }
-[data-open] .side article .shape { height: 18.5vh; margin: 0 0 0.8rem 1.75rem; }
+[data-open] .flow figcaption { transition: opacity 0.3s 0.35s, visibility 0s 0.35s; }
+[data-open] .plane:not(.open) figcaption { opacity: 0; visibility: hidden; transition: none; }
 
-/* What a closed plane shows */
-[data-open] .art { position: absolute; transition: opacity 0.3s 0.3s; }
-[data-open] .open .art { opacity: 0; transition: opacity 0.1s; }
-[data-open] .flow { position: absolute; margin: 0; inset: 0 0 0 auto; width: min(100cqw - 1.75rem - 25cqh, 100cqw - 6.5rem, 21vw); height: auto; }
-[data-open] .plane:not(.open) figcaption { display: none; }
-[data-open] .study .art svg { width: 78cqmin; }
-[data-open] .study .art { right: -18cqmin; bottom: -18cqmin; }
-[data-open] .side .art { display: flex; right: 0; bottom: 0; height: 100%; }
-[data-open] .side .art svg { height: min(100cqh, 15cqw); align-self: flex-end; }
+/* The simulation never moves on the screen: a red panel slides over it, and leaves --film of it in sight */
+@property --film { syntax: "<length>"; inherits: true; initial-value: 0px; }
+/* Width of the computed box, and height of the hot plate under it. scripts/fluid.ts reads both */
+@property --box { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --plate { syntax: "<length>"; inherits: true; initial-value: 0px; }
+[data-open] .work { transition: --film 0.55s cubic-bezier(0.25, 0.8, 0.3, 1), --box 0.55s cubic-bezier(0.25, 0.8, 0.3, 1); }
+[data-open] .work::before { content: ""; position: absolute; z-index: 1; inset: 0; background: var(--red); }
+[data-open] .work .room { z-index: 1; }
+[data-open] .study .room .shape { display: none; } /* in the house, the disc is the one of the plane, open or not */
 
-[data-open] .core nav {
-  position: absolute;
-  inset: 0;
-  align-content: center;
-  padding: 1rem 1.75rem;
-  gap: 0.35rem 1.5rem;
-  font-size: 1.1em;
+@media (min-width: 70rem) and (min-height: 42rem) {
+  [data-open] .name { grid-area: 1 / 1 / 2 / 3; }
+  [data-open] .work { grid-area: 1 / 3 / 3 / 4; }
+  [data-open] .study { grid-area: 2 / 1 / 4 / 2; }
+  [data-open] .side { grid-area: 3 / 2 / 4 / 4; }
+  [data-open] .core { grid-area: 2 / 2 / 3 / 3; }
+
+  [data-open] :is(h1, h2) { position: absolute; z-index: 1; }
+  [data-open] h1 { top: min(1.4rem, 4cqh); left: 1.75rem; font-size: min(28.5cqw, 53cqh); }
+  [data-open] :is(.work, .study) h2 {
+    top: 1.75rem;
+    left: 1.25rem;
+    writing-mode: vertical-rl;
+  }
+  /* The leg of the p ends exactly on the wall, in the colour of the room next door, and melts into it */
+  [data-open] .work h2 { left: 0.13em; font-size: min(46cqw, 18.5cqh); }
+  [data-open] .study h2 { font-size: min(50cqw, 20cqh, 10rem); }
+  [data-open] .side h2 { top: 1.1rem; left: 1.75rem; font-size: min(15cqw, 62cqh, 8rem, 14vh); line-height: 1; }
+
+  [data-open] .name .room { left: calc(3.5rem + min(39vw, 60vh)); top: 1.9rem; width: 29vw; font-size: clamp(1.125rem, 1.6vw, 1.9rem); text-wrap: pretty; }
+  [data-open] .work .room {
+    left: calc(3.5rem + 15vh);
+    top: 0;
+    width: calc(71vw - 3.5rem - 15vh - var(--box) - 2vw);
+    height: 80vh;
+    grid-template-rows: auto auto auto;
+    align-content: space-between;
+    gap: 1rem 2.5rem;
+    padding: 2rem 0;
+  }
+  [data-open] .study .room {
+    left: 14rem;
+    top: 0;
+    width: calc(66vw - 14rem);
+    height: 77.5vh;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 2.5rem;
+    padding: 2rem 2rem 0 0;
+  }
+  [data-open] .side .room {
+    left: 0;
+    bottom: 0;
+    width: 87vw;
+    height: calc(69.4vh - 1.4rem - min(8rem, 14vh));
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  [data-open] .side article { padding: 0 0.75rem 0 0; }
+  [data-open] .side .links { flex-direction: column; align-items: start; }
+  @container (min-width: 72em) {
+    [data-open] .side .links { flex-direction: row; }
+    [data-open] .side .room { --text: 10.6em; }
+  }
+  [data-open] .side article > :is(h3, p) { margin-left: 1.75rem; }
+  /* The shapes take the height the texts leave, and the width of their column */
+  [data-open] .side .room { --text: 12.6em; }
+  [data-open] .side article > :is(svg, .piano, .reboot) {
+    width: calc(100% - 2.25rem);
+    height: max(14vh, 69.4vh - 1.4rem - min(8rem, 14vh) - var(--text) - 2rem);
+    margin: 0 0.5rem 0.8rem 1.75rem;
+  }
+  [data-open] .side article > .shape-beer { background: var(--pink); }
+  [data-open] .side article > .shape-atelier { background: var(--red); }
+  [data-open] .reboot { background: var(--ochre); }
+  [data-open] .reboot .shape { width: 100%; height: 100%; margin: 0; }
+
+  /* What a closed plane shows */
+  [data-open] .art { position: absolute; transition: opacity 0.3s 0.3s; }
+  [data-open] .side.open .art { opacity: 0; transition: opacity 0.1s; }
+  /* Open, the room shows the whole box, plate to plate, and the caption sits on the hot one */
+  [data-open] .work { --plate: calc(4.7em + 1.5rem); --box: min((80vh - var(--plate)) / 2, 23vw); }
+  [data-open] .flow { position: absolute; margin: 0; inset: 0 0 auto auto; width: calc(57vw - 1.75rem - 5.6vh); height: 80vh; }
+  [data-open] .flow figcaption { left: auto; width: var(--box); height: var(--plate); align-content: start; background: var(--plaster); color: var(--black); }
+  [data-open] .work::before { right: min(var(--film), 100cqw - 1.75rem - 18.5cqh); }
+  [data-open="name"] .work { --film: calc(23.3vw - 1.75rem - 19vh); }
+  [data-open="study"] .work { --film: calc(17vw - 1.75rem - 15.6vh); }
+  [data-open="side"] .work { --film: calc(57vw - 1.75rem - 5.6vh); }
+  [data-open="work"] .work { --film: var(--box); }
+  [data-open] .art button { display: contents; }
+  [data-open] .study .art svg { width: 78cqmin; }
+  [data-open] .study .art { right: -18cqmin; bottom: -18cqmin; }
+  [data-open] .side .art { display: flex; right: 0; bottom: 0; height: 100%; }
+  [data-open] .side .art svg { height: min(100cqh, 15cqw); align-self: flex-end; }
+
+  [data-open] .core nav {
+    position: absolute;
+    inset: 0;
+    align-content: center;
+    padding: 1rem 1.75rem;
+    gap: 0.35rem 1.5rem;
+    font-size: 1.1em;
+    grid-template-columns: auto;
+  }
+  @container (min-width: 20em) {
+    [data-open] .core nav { grid-template-columns: repeat(3, auto); column-gap: 1em; font-size: 1em; }
+  }
+  @container (min-width: 33em) {
+    [data-open] .core nav { grid-template-columns: repeat(5, auto); column-gap: 1.5rem; font-size: 1.1em; }
+  }
+}
+
+/* The same house on a phone held upright (also in scripts/house.ts) */
+@media (orientation: portrait) and (max-width: 69.99rem) and (min-width: 21rem) and (min-height: 32rem) {
+  .house[data-open] { --h1: min(21vw, 13dvh); --pad: 1.25rem; height: 100dvh; font-size: clamp(1rem, 2.1vw, 1.35rem); }
+  [data-open] .name { grid-area: 1 / 1 / 2 / 3; }
+  [data-open] .study { grid-area: 2 / 1 / 3 / 2; }
+  [data-open] .work { grid-area: 2 / 2 / 3 / 3; }
+  [data-open] .side { grid-area: 3 / 1 / 4 / 3; }
+  [data-open] .core { grid-area: 4 / 1 / 5 / 3; }
+
+  /* Titles lie flat, except in a room squeezed to a column */
+  [data-open] :is(h1, h2) { position: absolute; z-index: 1; left: var(--pad); white-space: nowrap; animation: flat 0.35s both; }
+  [data-open] h1 { top: calc(50cqh - 0.45em); font-size: min(2.1rem, 62cqh); }
+  [data-open] h1 span { display: inline; }
+  [data-open="name"] h1 { top: 1.1rem; font-size: var(--h1); animation-name: big; }
+  [data-open="name"] h1 span { display: block; }
+  [data-open] h2 { top: min(1rem, 50cqh - 0.45em); font-size: min((100cqw - 2.2rem) / 4.75, 3.4rem, 62cqh); }
+  [data-open="side"] :is(.study, .work) h2 { left: 0.8rem; }
+  [data-open]:is([data-open="name"], [data-open="work"]) .study h2,
+  [data-open="study"] .work h2 {
+    top: 0.9rem;
+    left: min(0.9rem, 15cqw);
+    font-size: min(68cqw, 20cqh, 3.4rem);
+    writing-mode: vertical-rl;
+    animation-name: upright;
+  }
+  @keyframes flat { from { opacity: 0; } }
+  @keyframes big { from { opacity: 0; } }
+  @keyframes upright { from { opacity: 0; } }
+
+  [data-open] .room { left: 0; width: 100vw; padding: 0 var(--pad); }
+  .house[data-open] :is(.room, .room *) { touch-action: pan-y pinch-zoom; }
+  .house[data-open] :is(.piano, .piano *) { touch-action: none; }
+  [data-open] .name .room { top: calc(2.3rem + 1.64 * var(--h1)); font-size: min(1.25em, 3.1dvh); line-height: 1.3; }
+  [data-open] :is(.work, .study) .room {
+    top: 4.6rem;
+    width: calc(100vw - var(--strip));
+    max-height: calc(100cqh - 4.6rem);
+    padding-bottom: 1.25rem;
+    align-content: start;
+    gap: 1.25rem;
+    overflow-y: auto;
+    mask-image: linear-gradient(#000 calc(100% - 1.25rem), #0000);
+  }
+  [data-open] .work .room { max-height: calc(var(--open) - 7.6rem - var(--strip-film)); }
+  [data-open] :is(.work, .study) p:not(.dates) { max-width: 60ch; }
+
+  [data-open] .flow { position: absolute; margin: 0; inset: auto 0 0 auto; width: calc(100vw - var(--strip)); height: calc(var(--open) - 7.6rem); }
+  [data-open] .work { --box: calc(100vw - var(--strip)); --strip-film: max(12 * var(--open) / 100, 4.5rem, var(--open) - 40rem); }
+  [data-open] .work::before { bottom: min(var(--film), 100cqh - 4.4rem); }
+  [data-open="name"] .work { --film: max(0px, var(--home) - 4.4rem); }
+  [data-open="work"] .work { --film: var(--strip-film); }
+  [data-open="work"] .work.whole { --box: min((var(--open) - 7.6rem) / 2, 100vw - var(--strip)); --film: min(var(--open) - 7.6rem, 2 * (100vw - var(--strip))); }
+  [data-open] .whole .room { opacity: 0; visibility: hidden; transition: opacity 0.12s, visibility 0s 0.12s; }
+  /* The caption is written on the red panel, at its edge */
+  [data-open] .flow figcaption { display: grid; grid-template-columns: 1fr auto; align-content: center; z-index: 2; inset: auto 0 var(--film) auto; width: calc(100vw - var(--strip)); height: 3rem; padding: 0 var(--pad); background: var(--red); font-size: 0.8em; }
+  [data-open] .flow figcaption[hidden] { display: none; }
+  [data-open] .flow figcaption span { grid-row: 1 / 3; }
+  [data-open] .flow figcaption .more { display: block; }
+
+  [data-open] .art { position: absolute; }
+  [data-open] .study .art { right: -18cqmin; bottom: -18cqmin; }
+  [data-open] .study .art svg { width: min(78cqmin, max(4.5rem, (100cqh - 21rem) * 1.25)); } /* clear of the text */
+
+  /* The shapes of the side room are its tabs */
+  [data-open] .side { --s: min(14cqw, 100cqh); }
+  [data-open] .side.open { --s: 25cqw; }
+  [data-open] .side h2 { font-size: min(10cqw + max(0px, 100cqh - 8rem) * 0.2, 62cqh, 3.4rem); }
+  [data-open] .side .art { display: flex; right: 0; top: min(100cqh - var(--s), 4.6rem); }
+  [data-open] .side .art button { width: var(--s); cursor: pointer; transition: width 0.35s; }
+  [data-open] .side.open .art button { height: min(var(--s), 16cqh); overflow: clip; transition: width 0.35s, height 0.2s; }
+  [data-open] .side.open .art [aria-pressed="false"] { height: calc(min(var(--s), 16cqh) * 0.6); }
+  [data-open] .side .art button:focus-visible { outline-offset: -4px; }
+  [data-open] .side .room { top: calc(4.6rem + min(25cqw, 16cqh)); bottom: 0; padding: 0; overflow-y: auto; }
+  [data-open] .side article { display: none; flex-direction: column; min-height: 100%; padding: 1.1rem var(--pad) 0; }
+  [data-open] .side .picked { display: flex; }
+  [data-open] .side article > :is(svg, .piano, .reboot) { order: 1; flex: 1 0 8rem; width: auto; height: auto; min-height: 0; margin: 1.1rem calc(-1 * var(--pad)) 0; }
+  [data-open] .side article > .shape-beer { background: var(--pink); }
+  [data-open] .side article > .shape-atelier { background: var(--red); }
+  [data-open] .reboot { display: flex; background: var(--ochre); }
+  .house[data-open] .reboot .shape { width: 100%; margin: 0; }
+
+  [data-open] .core nav { padding: 0.3rem var(--pad); gap: 0 0.5rem; grid-template-columns: repeat(5, auto); justify-content: space-between; font-size: 0.86em; }
+  @container (max-width: 20.8em) {
+    [data-open] .core nav:lang(en) { grid-template-columns: repeat(3, auto); } /* "Resume" is longer */
+  }
+  [data-open] .core a { padding: 0.55rem 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
