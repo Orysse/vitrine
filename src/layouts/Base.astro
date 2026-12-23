@@ -18,7 +18,7 @@ const site = Astro.site ?? new URL("https://vitrine.abe.lc");
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={t(lang, "site.description")} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
     <link rel="canonical" href={new URL(path(lang), site)} />
     {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(path(l), site)} />)}
   </head>

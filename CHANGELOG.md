@@ -2,6 +2,10 @@
 
 One entry per tag. Each tag publishes `ghcr.io/orysse/vitrine:X.Y.Z`.
 
+## 3.1.1 (2026-12-23)
+
+- New tab icon: the red disc on ochre, instead of the old black "A".
+
 ## 3.1.0 (2026-12-23)
 
 - Phones held upright get the house too: one screen, rooms open by touch, and the four shapes pick an entry.
